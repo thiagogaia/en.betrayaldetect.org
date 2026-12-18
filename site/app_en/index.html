@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n-title="start.titlePage">Love Vision · Member Access</title>
+  <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/sl-brand.css?v=3">
+  <link rel="stylesheet" href="./css/start.css?v=9">
+  <script defer src="./js/analytics.js"></script>
+</head>
+<body class="start-page" data-clarity-mask="true">
+  <nav class="start-langs" aria-label="Language">
+    <a href="?lang=en" data-lang="en">EN</a>
+    <span>|</span>
+    <a href="?lang=es" data-lang="es">ES</a>
+    <span>|</span>
+    <a href="?lang=fr" data-lang="fr">FR</a>
+  </nav>
+
+  <div class="start-wrap">
+    <div class="start-lockup sl-brand sl-brand-sm">
+      <img class="sl-wordmark" src="../upsmtz/assets/love-vision-logo.png" alt="Love Vision">
+    </div>
+
+    <div class="start-card" id="card">
+      <div class="stepper" aria-hidden="true">
+        <div class="dot is-on">1</div>
+        <div class="line"></div>
+        <div class="dot">2</div>
+        <div class="line"></div>
+        <div class="dot">3</div>
+        <div class="line"></div>
+        <div class="dot">4</div>
+        <div class="line"></div>
+        <div class="dot">5</div>
+      </div>
+
+      <p class="start-eyebrow" data-i18n="start.eyebrow">Account verification</p>
+      <h1 data-i18n="start.h1">Verify your purchase</h1>
+      <p class="start-lead" data-i18n="start.lead">Enter the email used during your purchase.</p>
+
+      <div class="start-banner">
+        <strong data-i18n="start.bannerTitle">Your purchase includes Love Vision monitoring</strong>
+      </div>
+
+      <form id="form">
+        <div class="start-field">
+          <label for="reportLang" data-i18n="start.reportLang">Report language</label>
+          <select id="reportLang" name="reportLang">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+          </select>
+        </div>
+        <div class="start-field">
+          <label for="email" data-i18n="start.emailLabel">Purchase email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="email@gmail.com" data-i18n-placeholder="start.emailPlaceholder">
+        </div>
+        <button type="submit" class="start-cta" id="btn" data-i18n="start.cta">Proceed to access portal</button>
+      </form>
+      <p class="start-note" id="note"></p>
+
+      <div class="start-help" id="help">
+        <button type="button" class="help-toggle" id="helpToggle">
+          <div>
+            <strong data-i18n="start.helpTitle">Need help?</strong>
+            <span data-i18n="start.helpSub">Search common questions before contacting support.</span>
+          </div>
+          <span class="help-chevron">›</span>
+        </button>
+        <div class="help-panel" id="helpPanel" hidden>
+          <input id="faqSearch" type="search" placeholder="Your question" data-i18n-placeholder="start.helpSearch" autocomplete="off">
+          <h3 data-i18n="start.faqHeading">Common questions</h3>
+          <div id="faqList">
+            <details class="faq-item">
+              <summary data-i18n="start.faq.consult.q">How do I consult a phone number?</summary>
+              <p data-i18n="start.faq.consult.a"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="start.faq.data.q">The data does not appear, what should I do?</summary>
+              <p data-i18n="start.faq.data.a"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="start.faq.email.q">My email was not found when I tried to access</summary>
+              <p data-i18n="start.faq.email.a"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="start.faq.when.q">How long until I receive my report?</summary>
+              <p data-i18n="start.faq.when.a"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="start.faq.notify.q">Will my partner be notified?</summary>
+              <p data-i18n="start.faq.notify.a"></p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="start.faq.private.q">Is my information private and secure?</summary>
+              <p data-i18n="start.faq.private.a"></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/i18n.js?v=5"></script>
+  <script src="./js/case-store.js?v=a4"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('form');
+      var btn = document.getElementById('btn');
+      var note = document.getElementById('note');
+      var navigating = false;
+      var deniedOnLoad = false;
+      var qEmail = '';
+      var thankYouAccess = CaseStore.thankYouAccess();
+      var fromThankYou = thankYouAccess && new URLSearchParams(location.search).get('source') === 'upsmtz';
+      var reportLangSel = document.getElementById('reportLang');
+      if (thankYouAccess) {
+        document.querySelector('.start-eyebrow').setAttribute('data-i18n', 'start.localEyebrow');
+        document.querySelector('.start-card h1').setAttribute('data-i18n', 'start.localTitle');
+      }
+
+      function t(key) {
+        return window.I18n ? I18n.t(key) : key;
+      }
+
+      function paintUi() {
+        if (!window.I18n) return;
+        I18n.apply(document);
+        var lang = I18n.getLang();
+        document.querySelectorAll('.start-langs a').forEach(function (a) {
+          a.classList.toggle('is-on', a.getAttribute('data-lang') === lang);
+        });
+        var rl = I18n.getReportLang();
+        if (reportLangSel) reportLangSel.value = rl;
+        var opts = reportLangSel ? reportLangSel.options : [];
+        if (opts[0]) opts[0].text = t('start.langEn');
+        if (opts[1]) opts[1].text = t('start.langEs');
+        if (opts[2]) opts[2].text = t('start.langFr');
+      }
+
+      paintUi();
+
+      document.querySelectorAll('.start-langs a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          I18n.setLang(a.getAttribute('data-lang'));
+          paintUi();
+          try {
+            var u = new URL(location.href);
+            u.searchParams.set('lang', I18n.getLang());
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+          } catch (err) {}
+        });
+      });
+
+      if (reportLangSel) {
+        reportLangSel.addEventListener('change', function () {
+          I18n.setReportLang(reportLangSel.value);
+        });
+      }
+
+      document.getElementById('helpToggle').addEventListener('click', function () {
+        var box = document.getElementById('help');
+        box.classList.toggle('is-open');
+        document.getElementById('helpPanel').hidden = !box.classList.contains('is-open');
+      });
+
+      document.getElementById('faqSearch').addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        document.querySelectorAll('#faqList .faq-item').forEach(function (item) {
+          var text = (item.textContent || '').toLowerCase();
+          item.hidden = !!(q && text.indexOf(q) === -1);
+        });
+      });
+
+      try {
+        var sp0 = new URLSearchParams(location.search);
+        qEmail = String(sp0.get('email') || '').trim().toLowerCase();
+        if (fromThankYou) qEmail = thankYouAccess.email;
+        if (qEmail) document.getElementById('email').value = qEmail;
+        if (CaseStore.isRefundDeliveryLink()) CaseStore.markRefundUnlock();
+      } catch (eQ) {}
+
+      function enableBtn() {
+        if (!navigating) btn.disabled = false;
+      }
+
+      function showDenied(status) {
+        navigating = false;
+        enableBtn();
+        note.textContent = status === 'error' ? t('start.noteError') : t('start.noteDenied');
+        note.classList.add('is-err');
+      }
+
+      function goResume(c, msgReady, msgWait) {
+        if (!c) {
+          enableBtn();
+          return;
+        }
+        navigating = true;
+        note.classList.remove('is-err');
+        if (c.email) CaseStore.setSessionEmail(c.email);
+        CaseStore.persistCaseCookies(c);
+        var unlockP = Promise.resolve(c);
+        if (CaseStore.isRefundDeliveryLink() && !CaseStore.isReady(c)) {
+          CaseStore.markRefundUnlock();
+          CaseStore.forceReadyNow(c.id);
+          c = CaseStore.getCase(c.id) || c;
+          unlockP = CaseStore.serverUnlockByEmail(c.email).then(function (remote) {
+            return remote || c;
+          });
+        }
+        unlockP.then(function (rec) {
+          rec = rec || c;
+          var ready = CaseStore.isReady(rec);
+          note.textContent = ready
+            ? (msgReady || t('start.noteReady'))
+            : (msgWait || t('start.noteWait'));
+          location.replace(CaseStore.resumeUrl(rec));
+        });
+      }
+
+      try {
+        if (new URLSearchParams(location.search).get('demo') === 'reset') {
+          CaseStore.resetAllDemo();
+          note.textContent = t('start.noteReset');
+        }
+      } catch (e) {}
+
+      try {
+        if (new URLSearchParams(location.search).get('help') === '1') {
+          document.getElementById('help').classList.add('is-open');
+          document.getElementById('helpPanel').hidden = false;
+        }
+      } catch (eHelp) {}
+
+      try {
+        if (new URLSearchParams(location.search).get('access') === 'denied') {
+          deniedOnLoad = true;
+          showDenied('no_purchase');
+        }
+      } catch (eDenied) {}
+      CaseStore.resolveIp()
+        .then(function (ip) {
+          if (deniedOnLoad || fromThankYou) return null;
+          return CaseStore.findExistingForVisitor({ ip: ip });
+        })
+        .then(function (existing) {
+          if (deniedOnLoad) {
+            enableBtn();
+            return;
+          }
+          if (existing) {
+            goResume(existing);
+            try {
+              var d2 = new URLSearchParams(location.search).get('demo');
+              if (d2 === 'fast' || d2 === 'now') {
+                location.replace(
+                  'status.html?id=' + encodeURIComponent(existing.id) + '&demo=' + d2
+                );
+              }
+            } catch (e) {}
+            return;
+          }
+          enableBtn();
+          note.textContent = t('start.noteTip');
+        })
+        .catch(function () {
+          enableBtn();
+          if (!deniedOnLoad) note.textContent = t('start.noteContinue');
+        });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim().toLowerCase();
+        if (!email) return;
+
+        if (window.I18n) I18n.setReportLang(reportLangSel.value);
+
+        btn.disabled = true;
+        note.classList.remove('is-err');
+        note.textContent = t(thankYouAccess ? 'start.noteContinue' : 'start.noteChecking');
+        CaseStore.setSessionEmail(email);
+
+        CaseStore.serverPeekByEmail(email)
+          .then(function (peek) {
+            if (!CaseStore.accessOk(peek)) {
+              showDenied(peek && peek.access && peek.access.status);
+              return;
+            }
+            if (peek.case) {
+              goResume(peek.case, t('start.noteReady'), t('start.noteWait'));
+              return;
+            }
+            navigating = true;
+            location.href = 'dashboard.html';
+          })
+          .catch(function () {
+            showDenied('error');
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Love Vision wordmark */
+.sl-brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.sl-brand .sl-wordmark{
+  display:block;
+  height:68px;
+  width:auto;
+  max-width:min(280px, 88vw);
+  object-fit:contain;
+}
+.sl-brand.sl-brand-sm .sl-wordmark{
+  height:60px;
+  max-width:min(220px, 82vw);
+}
+@media (min-width: 768px){
+  .sl-brand .sl-wordmark{
+    height:72px;
+    max-width:320px;
+  }
+  .sl-brand.sl-brand-sm .sl-wordmark{
+    height:64px;
+    max-width:260px;
+  }
+}

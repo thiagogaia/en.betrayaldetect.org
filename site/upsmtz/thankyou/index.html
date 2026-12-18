@@ -96,7 +96,7 @@ img,video,iframe{max-width:100%;height:auto;}
             <div class="console-label">Your access is ready</div>
             <h2 class="console-title">Open your console now</h2>
             <p class="console-sub">No password. Use the same email you bought with.</p>
-            <a href="https://app.zappdetect.com/login?src=thankyou&amp;lang=en" class="console-btn" data-ty="console" target="_blank" rel="noopener">Open my console</a>
+            <a href="/app_en/?source=upsmtz&amp;lang=en" class="console-btn" data-ty="console" referrerpolicy="origin">Open my console</a>
             <p class="console-note">If the button does not open, check the purchase email — including spam.</p>
         </div>
 
@@ -186,6 +186,9 @@ img,video,iframe{max-width:100%;height:auto;}
                 var first = (qp.get('nome')||'').trim().split(/\s+/)[0];
                 var email = (qp.get('e')||qp.get('email')||'').trim();
                 var order = (qp.get('venda')||qp.get('transacao')||'').trim();
+                try {
+                    localStorage.setItem('safelink_upsmtz_access', JSON.stringify({ email: email }));
+                } catch (_) {}
                 if (first) { var n=document.getElementById('tyName'); if(n) n.textContent = ', ' + first; }
                 if (email) { var e=document.getElementById('tyEmail'); if(e) e.textContent = email; }
                 if (order) { var o=document.getElementById('tyOrder'); if(o) o.innerHTML = ' &middot; Order <strong>#' + esc(order) + '</strong>'; }

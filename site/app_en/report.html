@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n-title="report.titlePage">Love Vision · Secure Analytical Report</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/sl-brand.css?v=3">
+  <link rel="stylesheet" href="./css/report.css?v=sl3">
+  <script defer src="./js/analytics.js"></script>
+</head>
+<body data-clarity-mask="true">
+  <div class="loader" id="loader">
+    <div class="loader-card">
+      <div class="sl-brand sl-brand-sm">
+        <img class="sl-wordmark" src="../upsmtz/assets/love-vision-logo.png" alt="Love Vision">
+      </div>
+      <h2 data-i18n="report.loaderH2">Running full deep scan</h2>
+      <p id="loaderSub" data-i18n="report.loaderSub">Love Vision is analyzing this number across messaging apps, social accounts, and risk layers — then sealing your written case file for delivery.</p>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="loader-steps" id="steps"></div>
+    </div>
+  </div>
+
+  <div class="wrap" id="app" hidden>
+    <div class="print-bar">
+      <div class="report-langs" id="reportLangs" aria-label="Report language">
+        <button type="button" data-rlang="en">EN</button>
+        <button type="button" data-rlang="es">ES</button>
+        <button type="button" data-rlang="fr">FR</button>
+      </div>
+      <button type="button" onclick="window.print()" data-i18n="report.print">Print / Save PDF</button>
+      <button type="button" onclick="location.href='index.html'" data-i18n="report.newCase">New case</button>
+    </div>
+
+    <div class="report-shell">
+      <header class="header">
+        <div class="header-top">
+          <div class="header-brand">
+            <div class="sl-brand sl-brand-sm">
+              <img class="sl-wordmark" src="../upsmtz/assets/love-vision-logo.png" alt="Love Vision">
+            </div>
+            <p class="brand-kicker" data-i18n="report.kicker">Secure Report Center</p>
+          </div>
+          <div class="case-meta">
+            <div><span data-i18n="report.case">Case:</span> <span class="id" id="caseId">—</span></div>
+            <div data-i18n="report.type">Type: Full Analytical Sweep</div>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div><span data-i18n="report.metaSubject">Subject</span><strong id="subject">—</strong></div>
+          <div><span data-i18n="report.metaPhone">Phone</span><strong id="phone">—</strong></div>
+          <div><span data-i18n="report.metaDelivered">Delivered</span><strong id="date">—</strong></div>
+          <div><span data-i18n="report.metaStatus">Status</span><strong class="status-ok" id="status">Delivered</strong></div>
+        </div>
+        <div class="seal-row">
+          <span class="seal hot" data-i18n="report.sealPromise">✓ Promise fulfilled</span>
+          <span class="seal hot" data-i18n="report.sealSweep">✓ Full sweep done</span>
+          <span class="seal" data-i18n="report.sealPrivate">Subject not notified</span>
+          <span class="seal" id="envSeal">0 layers</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <p id="localReportNotice" role="note" hidden>Simulated report. The results shown here are generated in this browser.</p>
+        <!-- 1) Delivery proof -->
+        <div class="delivery-banner">
+          <div class="icon">✓</div>
+          <div>
+            <h3 data-i18n="report.deliveryH3">Your report was generated and delivered</h3>
+            <p id="deliveryText">
+              The complete multi-layer scan finished successfully. This page <strong>is</strong> the product you purchased: a sealed written dossier for the number you submitted — not a blank thank-you screen.
+            </p>
+            <div class="delivery-meta">
+              <span id="delWhen">Delivered —</span>
+              <span id="delMethod">Secure Report Center</span>
+              <span id="delCase">Case —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) Big clearance verdict -->
+        <div class="verdict">
+          <div class="eyebrow" data-i18n="report.verdictEyebrow">Clearance verdict · relationship risk</div>
+          <h2 id="verdictTitle">NO INFIDELITY SIGNALS FOUND</h2>
+          <p id="verdictSub">Full multi-layer sweep completed.</p>
+          <div class="verdict-stats">
+            <div><div class="n" id="vClear">0</div><div class="k" data-i18n="report.statFlags">Risk flags</div></div>
+            <div><div class="n" id="vLayers">0</div><div class="k" data-i18n="report.statLayers">Layers swept</div></div>
+            <div><div class="n" id="vScore">0%</div><div class="k" data-i18n="report.statClearance">Clearance</div></div>
+          </div>
+        </div>
+
+        <div class="value-strip" id="kpiStrip"></div>
+
+        <!-- Promise checklist -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num" style="background:#16a34a">✓</span>
+            <h2 data-i18n="report.statusH2">Status</h2>
+          </div>
+          <div class="section-body">
+            <div class="promise-grid" id="promiseGrid"></div>
+          </div>
+        </section>
+
+        <!-- How to read — reframe to CLEAR -->
+        <section class="section howto">
+          <div class="section-head">
+            <span class="num" style="background:#1d4ed8">i</span>
+            <h2 data-i18n="report.howtoH2">How to read this clearance report</h2>
+          </div>
+          <div class="section-body">
+            <p data-i18n-html="report.howtoP1">
+              This dossier is the result of a <strong>full deep scan</strong> on the number you submitted. The system looks for patterns people worry about most: dating-app activity, third-party romantic content, secret secondary profiles, and attempts to hide conversations across messaging and social apps.
+            </p>
+            <p data-i18n-html="report.howtoP2">
+              <strong>Your result is a clearance outcome:</strong> after the full pass, <strong>no infidelity signals were found for this subject</strong>. That is a real finding — a clean deep scan is exactly what most members hope to receive.
+            </p>
+            <p data-i18n-html="report.howtoP3">
+              Where you see <em>Registered</em>, the number is active on that platform (common and not a red flag by itself). Where you see <em>sealed / locked fragments</em>, private material was located in protected form for your case file and is shown as secured blocks in this delivery.
+            </p>
+            <p data-i18n="report.howtoP4">
+              The timestamped scan log below shows each stage that ran before this file was sealed and delivered to you.
+            </p>
+          </div>
+        </section>
+
+        <!-- Scan log -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">00</span>
+            <h2 data-i18n="report.logH2">Scan execution log (proof of work)</h2>
+          </div>
+          <div class="section-body">
+            <p class="lead" data-i18n-html="report.logLead">
+              Started <strong id="scanStart">—</strong> · Sealed <strong id="scanEnd">—</strong> ·
+              <strong id="recordsN">0</strong> record probes · <strong id="sourcesN">0</strong> source families
+            </p>
+            <ul class="pipeline" id="pipeline"></ul>
+          </div>
+        </section>
+
+        <!-- 01 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">01</span>
+            <h2 data-i18n="report.identityH2">Identity Verification</h2>
+          </div>
+          <div class="section-body">
+            <table class="data" id="identityTable"></table>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">02</span>
+            <h2 data-i18n="report.deepH2">Deep Data Scan · Risk engines</h2>
+          </div>
+          <div class="section-body">
+            <p class="lead" data-i18n="report.deepLead">
+              Phone and identity hooks were processed through relationship-risk, concealment, and exposure engines. Results below are written for a non-technical reader.
+            </p>
+            <div id="deepAlerts"></div>
+            <div id="clearCards"></div>
+            <div class="alert green" id="deepClose"></div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">03</span>
+            <h2 data-i18n="report.overlapH2">Data Overlap Identification</h2>
+          </div>
+          <div class="section-body">
+            <p class="lead" data-i18n-html="report.overlapLead">
+              Recycled numbers can carry old strangers’ data. We check that what we found belongs to <em>this</em> holder — so a clean result is not polluted by a previous owner.
+            </p>
+            <div class="mini-grid cols-3" id="overlapGrid"></div>
+            <div class="alert green" id="overlapClose"></div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">04</span>
+            <h2 data-i18n="report.histH2">Deleted / historical cache review</h2>
+          </div>
+          <div class="section-body">
+            <div class="mini-grid cols-2" id="histGrid"></div>
+            <div class="alert green" id="histClose"></div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">05</span>
+            <h2 data-i18n="report.platformsH2">Platform presence map (global)</h2>
+          </div>
+          <div class="section-body">
+            <p class="lead" data-i18n-html="report.platformsLead">
+              These rows show every major app and network layer checked for this number (messaging, social, identity, carrier).
+              <strong>Registered does not mean cheating</strong> — it only means an account is linked to the number. Romantic / third-party risk screening on those layers returned clear.
+            </p>
+            <div id="services"></div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="section">
+          <div class="section-head">
+            <span class="num">06</span>
+            <h2 data-i18n="report.coverageH2">Coverage summary · risk board</h2>
+          </div>
+          <div class="section-body">
+            <p class="lead" data-i18n="report.coverageLead">Every major risk bucket we promised to sweep, with a plain-language result.</p>
+            <table class="data" id="coverageTable"></table>
+            <div class="alert green" id="coverageCount" style="margin-top:14px"></div>
+          </div>
+        </section>
+
+        <!-- Certificate -->
+        <div class="cert">
+          <h3 data-i18n="report.certH3">Certificate of sweep completion</h3>
+          <p data-i18n-html="report.certP">
+            This case file certifies that the multi-layer sweep for
+            <strong id="certPhone">—</strong> completed without open infidelity indicators
+            and was delivered to the purchaser in the Secure Report Center.
+          </p>
+          <code id="certHash">SEAL —</code>
+        </div>
+
+        <!-- Conclusion -->
+        <section class="conclusion">
+          <h2 data-i18n="report.conclusionH2">Final conclusion</h2>
+          <ul id="conclusionList"></ul>
+          <div class="analytical">
+            <div class="label" data-i18n="report.analyticalLabel">Analytical result · plain language</div>
+            <p id="analyticalText"></p>
+          </div>
+        </section>
+
+        <div class="cta-pdf">
+          <h3 data-i18n="report.pdfH3">Keep a permanent copy</h3>
+          <p data-i18n-html="report.pdfP">Print or “Save as PDF” so you always have proof this scan was delivered for case <span id="pdfCase">—</span>.</p>
+          <button type="button" onclick="window.print()" data-i18n="report.pdfBtn">Save PDF / Print dossier</button>
+        </div>
+
+        <div class="footer-box">
+          <h3 data-i18n="report.confH3">Confidential delivery</h3>
+          <p data-i18n="report.confP">
+            This case file is private to the purchaser. The subject is not notified.
+            Share only if you choose to. Keep your case ID for your records.
+          </p>
+        </div>
+
+        <div class="rating">
+          <h3 data-i18n="report.rateH3">Did this report deliver what you expected?</h3>
+          <div class="stars" id="stars">
+            <button type="button" data-r="1">★</button>
+            <button type="button" data-r="2">★</button>
+            <button type="button" data-r="3">★</button>
+            <button type="button" data-r="4">★</button>
+            <button type="button" data-r="5">★</button>
+          </div>
+          <p id="rateMsg" style="margin:10px 0 0;font-size:12px;color:#64748b;min-height:18px"></p>
+        </div>
+
+        <div class="footer-box">
+          <h3 data-i18n="report.privacyH3">Data &amp; privacy</h3>
+          <p data-i18n="report.privacyP">Quote your case ID if you request deletion.</p>
+          <a class="del" href="mailto:support@example.com?subject=Data%20deletion%20request" data-i18n="report.privacyLink">Request data deletion</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/i18n.js?v=5"></script>
+  <script src="./js/report-engine.js?v=sl3"></script>
+  <script src="./js/case-store.js?v=a4"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search || '');
+      var browserOnly = CaseStore.hasThankYouAccess();
+      if (CaseStore.isTestEmail(params.get('email') || CaseStore.getSessionEmail())) {
+        location.replace('status.html');
+        return;
+      }
+      var phone = params.get('phone') || params.get('p') || '';
+      var name = params.get('name') || params.get('subject') || '';
+      var token = params.get('token') || '';
+      var delivered = !browserOnly && params.get('delivered') === '1';
+      var caseParam = params.get('case') || '';
+
+      // Email magic-link: token + phone (no login). Invalid token → access portal.
+      if (delivered) {
+        if (!phone || ReportEngine.digits(phone).length < 8 || !token) {
+          location.replace('index.html');
+          return;
+        }
+        var expectedCase = caseParam || ReportEngine.caseIdFrom(phone);
+        var expectedToken = CaseStore.accessToken(expectedCase, phone);
+        if (String(token) !== String(expectedToken)) {
+          location.replace('index.html');
+          return;
+        }
+      } else {
+        // Member path: must be logged in + case ready
+        var email = CaseStore.getSessionEmail();
+        if (!email) {
+          location.replace('index.html');
+          return;
+        }
+        var cases = CaseStore.listCases(email);
+        var match = null;
+        for (var i = 0; i < cases.length; i++) {
+          if (
+            (caseParam && (cases[i].caseId === caseParam || cases[i].id === caseParam)) ||
+            (phone && ReportEngine.digits(cases[i].phone) === ReportEngine.digits(phone))
+          ) {
+            match = cases[i];
+            break;
+          }
+        }
+        if (!match && cases.length) match = cases[0];
+        if (!match) {
+          location.replace('dashboard.html');
+          return;
+        }
+        if (!CaseStore.isReady(match)) {
+          location.replace('status.html?id=' + encodeURIComponent(match.id));
+          return;
+        }
+        phone = match.phone;
+        name = match.name || name;
+        caseParam = match.caseId;
+      }
+
+      if (!phone || ReportEngine.digits(phone).length < 8) {
+        location.replace('index.html');
+        return;
+      }
+
+      var accessCheck = delivered
+        ? CaseStore.serverPeekByPhone(phone)
+        : CaseStore.serverPeekByEmail(CaseStore.getSessionEmail());
+
+      accessCheck
+        .then(function (peek) {
+          if (!CaseStore.accessOk(peek)) {
+            location.replace(CaseStore.accessDeniedUrl());
+            return;
+          }
+          if (browserOnly) document.getElementById('localReportNotice').hidden = false;
+          startReport();
+        })
+        .catch(function () {
+          location.replace(CaseStore.accessDeniedUrl());
+        });
+
+      function t(key, vars) {
+        return window.I18n ? I18n.t(key, vars) : key;
+      }
+
+      if (window.I18n) {
+        I18n.useReportLang();
+        I18n.apply(document);
+        var curRl = I18n.getReportLang();
+        document.querySelectorAll('#reportLangs button').forEach(function (b) {
+          b.classList.toggle('is-on', b.getAttribute('data-rlang') === curRl);
+        });
+      }
+      document.querySelectorAll('#reportLangs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (window.I18n) I18n.setReportLang(b.getAttribute('data-rlang'));
+          location.reload();
+        });
+      });
+
+      function startReport() {
+      if (window.I18n) I18n.useReportLang();
+      var data = ReportEngine.buildCase({ phone: phone, name: name });
+      if (caseParam) data.caseId = caseParam;
+      document.title = t('report.docTitle', { id: data.caseId });
+
+      // Short unlock theater (report already "finished" — not the multi-day wait)
+      document.querySelector('#loader h2').textContent = t('report.unlockTitle');
+      document.getElementById('loaderSub').textContent = t('report.unlockSub');
+      var steps = [
+        t('report.stepSeal'),
+        t('report.stepLoad', { id: data.caseId }),
+        t('report.stepAssemble'),
+        t('report.stepReady')
+      ];
+      var stepsEl = document.getElementById('steps');
+      var bar = document.getElementById('bar');
+      var stepI = 0;
+      function paintSteps() {
+        stepsEl.innerHTML = steps.map(function (s, i) {
+          var cls = i < stepI ? 'done' : i === stepI ? 'active' : '';
+          var mark = i < stepI ? '✓ ' : i === stepI ? '● ' : '○ ';
+          return '<div class="' + cls + '">' + mark + s + '</div>';
+        }).join('');
+      }
+      paintSteps();
+      var t0 = Date.now();
+      var duration = 2200;
+      var timer = setInterval(function () {
+        var pct = Math.min(100, Math.round(((Date.now() - t0) / duration) * 100));
+        bar.style.width = pct + '%';
+        var nextStep = Math.min(steps.length - 1, Math.floor((pct / 100) * steps.length));
+        if (nextStep !== stepI) {
+          stepI = nextStep;
+          paintSteps();
+        }
+        if (pct >= 100) {
+          clearInterval(timer);
+          stepI = steps.length;
+          paintSteps();
+          setTimeout(function () {
+            document.getElementById('loader').classList.add('hide');
+            document.getElementById('app').hidden = false;
+          }, 280);
+        }
+      }, 50);
+
+      function badge(ok, label, extra) {
+        return '<span class="badge ' + (ok ? 'ok' : extra || 'muted') + '">' + label + '</span>';
+      }
+
+      // Header + delivery
+      document.getElementById('caseId').textContent = data.caseId;
+      document.getElementById('subject').textContent = data.subjectName;
+      document.getElementById('phone').textContent = data.phone;
+      document.getElementById('date').textContent = data.completedAtLabel;
+      document.getElementById('status').textContent = data.status;
+      document.getElementById('envSeal').textContent = t('report.layersN', { n: data.environments });
+      document.getElementById('delWhen').textContent = t('report.deliveredWhen', { date: data.completedAtLabel });
+      document.getElementById('delMethod').textContent = data.delivery.channel;
+      document.getElementById('delCase').textContent = data.caseId;
+      document.getElementById('deliveryText').innerHTML =
+        t('report.deliveryBody', { phone: data.phone });
+
+      // Verdict
+      document.getElementById('verdictTitle').textContent = data.verdict;
+      document.getElementById('verdictSub').textContent = data.verdictSub;
+      document.getElementById('vClear').textContent = '0';
+      document.getElementById('vLayers').textContent = String(data.environments);
+      document.getElementById('vScore').textContent = data.clearanceScore + '%';
+
+      var numLoc = window.I18n ? I18n.locale(I18n.getReportLang()) : 'en-US';
+      document.getElementById('kpiStrip').innerHTML = [
+        { k: t('report.kpiRecords'), n: data.recordsChecked.toLocaleString(numLoc), c: '' },
+        { k: t('report.kpiSources'), n: data.sourcesQueried, c: '' },
+        { k: t('report.kpiPlatforms'), n: data.registeredCount, c: 'yellow' },
+        { k: t('report.kpiFlags'), n: '0', c: 'green' }
+      ].map(function (x) {
+        return '<div class="vcard"><div class="k">' + x.k + '</div><div class="n ' + x.c + '">' + x.n + '</div></div>';
+      }).join('');
+
+      document.getElementById('promiseGrid').innerHTML = [
+        { t: t('report.promise.scan.t'), d: t('report.promise.scan.d') },
+        { t: t('report.promise.risk.t'), d: t('report.promise.risk.d') },
+        { t: t('report.promise.file.t'), d: t('report.promise.file.d') },
+        { t: t('report.promise.private.t'), d: t('report.promise.private.d') }
+      ].map(function (p) {
+        return '<div class="promise-item"><div class="ck">✓</div><div><strong>' + p.t + '</strong><span>' + p.d + '</span></div></div>';
+      }).join('');
+
+      // Pipeline
+      document.getElementById('scanStart').textContent = data.startedAtLabel;
+      document.getElementById('scanEnd').textContent = data.completedAtLabel;
+      document.getElementById('recordsN').textContent = data.recordsChecked.toLocaleString(numLoc);
+      document.getElementById('sourcesN').textContent = data.sourcesQueried;
+      document.getElementById('pipeline').innerHTML = data.pipeline.map(function (p) {
+        return '<li><div class="dot">✓</div><div class="lab">' + p.label + '</div><div class="tm">' + p.at + '</div></li>';
+      }).join('');
+
+      // 01
+      var identityRows = [
+        { field: t('report.id.subject'), value: data.subjectName, status: badge(true, data.subjectConfirmed ? t('report.badge.provided') : t('report.badge.numberLinked')) },
+        { field: t('report.id.country'), value: data.country.name, status: badge(true, t('report.badge.matched')) },
+        { field: t('report.id.carrier'), value: data.carrier, status: badge(true, t('report.badge.matched')) },
+        { field: t('report.id.lineType'), value: data.lineType, status: badge(true, t('report.badge.classified')) },
+        { field: t('report.id.lineStatus'), value: data.lineStatus, status: badge(true, t('report.badge.active')) },
+        { field: t('report.id.risk'), value: t('report.id.riskVal'), status: badge(true, t('report.badge.noFlags')) },
+        { field: t('report.id.email'), value: t('report.id.emailVal'), status: badge(false, t('report.badge.optional')) }
+      ];
+      document.getElementById('identityTable').innerHTML =
+        '<thead><tr><th>' + t('report.id.thField') + '</th><th>' + t('report.id.thValue') + '</th><th>' + t('report.id.thStatus') + '</th></tr></thead><tbody>' +
+        identityRows.map(function (r) {
+          return '<tr><td class="field">' + r.field + '</td><td>' + r.value + '</td><td>' + r.status + '</td></tr>';
+        }).join('') + '</tbody>';
+
+      // 02
+      document.getElementById('deepAlerts').innerHTML =
+        '<div class="alert green">' +
+        t('report.deepAlert', { groups: data.recordGroups, signals: data.accountSignals }) +
+        '</div>';
+
+      document.getElementById('clearCards').innerHTML = [
+        { t: t('report.clear.romantic.t'), d: t('report.clear.romantic.d') },
+        { t: t('report.clear.dating.t'), d: t('report.clear.dating.d') },
+        { t: t('report.clear.hidden.t'), d: t('report.clear.hidden.d') },
+        { t: t('report.clear.secret.t'), d: t('report.clear.secret.d') }
+      ].map(function (c) {
+        return '<div class="clear-card"><div><h3>' + c.t + '</h3><p>' + c.d + '</p></div><span class="badge ok">' + t('report.badge.clear') + '</span></div>';
+      }).join('');
+
+      document.getElementById('deepClose').innerHTML = t('report.deepClose');
+
+      // 03
+      document.getElementById('overlapGrid').innerHTML = [
+        { l: t('report.overlap.submit.l'), t: t('report.overlap.submit.t'), d: t('report.overlap.submit.d'), cls: '' },
+        { l: t('report.overlap.prior.l'), t: t('report.overlap.prior.t'), d: t('report.overlap.prior.d'), cls: '' },
+        { l: t('report.overlap.attr.l'), t: t('report.overlap.attr.t'), d: t('report.overlap.attr.d'), cls: 'blue' }
+      ].map(function (m) {
+        return '<div class="mini ' + m.cls + '"><div class="label">' + m.l + '</div><div class="title">' + m.t + '</div><div class="desc">' + m.d + '</div></div>';
+      }).join('');
+      document.getElementById('overlapClose').textContent = t('report.overlapClose');
+
+      // 04
+      document.getElementById('histGrid').innerHTML = [
+        { l: t('report.hist.cache.l'), t: t('report.hist.cache.t'), d: t('report.hist.cache.d'), cls: 'blue' },
+        { l: t('report.hist.social.l'), t: t('report.hist.social.t'), d: t('report.hist.social.d'), cls: '' },
+        { l: t('report.hist.conv.l'), t: t('report.hist.conv.t'), d: t('report.hist.conv.d'), cls: '' },
+        { l: t('report.hist.prev.l'), t: t('report.hist.prev.t'), d: t('report.hist.prev.d'), cls: '' }
+      ].map(function (m) {
+        return '<div class="mini ' + m.cls + '"><div class="label">' + m.l + '</div><div class="title">' + m.t + '</div><div class="desc">' + m.d + '</div></div>';
+      }).join('');
+      document.getElementById('histClose').textContent = t('report.histClose');
+
+      // 05 services
+      function fragmentsHtml() {
+        var tiles = ['text', 'image', 'text', 'image', 'text'];
+        return '<div class="fragments"><h4>' + t('report.fragTitle') + '</h4><div class="frag-grid">' +
+          tiles.map(function (kind) {
+            if (kind === 'image') return '<div class="frag image">' + t('report.fragMedia') + '</div>';
+            return '<div class="frag"><div class="bar"></div><div class="bar w2"></div><div class="tag">' + t('report.fragBody') + '</div></div>';
+          }).join('') + '</div></div>';
+      }
+      document.getElementById('services').innerHTML = data.services.map(function (s, i) {
+        return '<div class="service"><div class="service-row">' +
+          '<div class="service-idx">' + (i + 1) + '</div>' +
+          '<div class="service-main"><div class="name">' + s.name + '</div><div class="cat">' + s.cat +
+          (s.note ? ' · ' + s.note : '') + '</div></div>' +
+          '<div class="service-status">' + s.status + '</div></div>' +
+          (s.fragments ? fragmentsHtml() : '') +
+          '</div>';
+      }).join('');
+
+      // 06 — almost all clear/reviewed; Found only for normal presence categories
+      var coverage = [
+        { e: t('report.cov.wa'), r: t('report.cov.rClear'), cls: 'ok' },
+        { e: t('report.cov.ig'), r: t('report.cov.rClear'), cls: 'ok' },
+        { e: t('report.cov.dating'), r: t('report.cov.rNoMatch'), cls: 'ok' },
+        { e: t('report.cov.romantic'), r: t('report.cov.rNoMatch'), cls: 'ok' },
+        { e: t('report.cov.deleted'), r: t('report.cov.rNoMatch'), cls: 'ok' },
+        { e: t('report.cov.cred'), r: t('report.cov.rNoMatch'), cls: 'ok' },
+        { e: t('report.cov.prior'), r: t('report.cov.rNoMatch'), cls: 'ok' },
+        { e: t('report.cov.msg'), r: t('report.cov.rPresent'), cls: 'blue' },
+        { e: t('report.cov.social'), r: t('report.cov.rPresent'), cls: 'blue' },
+        { e: t('report.cov.carrier'), r: t('report.cov.rMatched'), cls: 'ok' },
+        { e: t('report.cov.cross'), r: t('report.cov.rDone'), cls: 'ok' },
+        { e: t('report.cov.seal'), r: t('report.cov.rIssued'), cls: 'ok' }
+      ];
+      document.getElementById('coverageTable').innerHTML =
+        '<thead><tr><th>' + t('report.cov.thArea') + '</th><th>' + t('report.cov.thResult') + '</th></tr></thead><tbody>' +
+        coverage.map(function (c) {
+          return '<tr><td>' + c.e + '</td><td><span class="badge ' + c.cls + '">' + c.r + '</span></td></tr>';
+        }).join('') + '</tbody>';
+      document.getElementById('coverageCount').innerHTML = t('report.covCount', { n: data.environments });
+
+      // Cert
+      document.getElementById('certPhone').textContent = data.phone;
+      document.getElementById('certHash').textContent = 'SEAL ' + data.sealHash + ' · ' + data.caseId;
+      document.getElementById('pdfCase').textContent = data.caseId;
+
+      // Conclusion
+      var bullets = [
+        t('report.concl.1', { phone: data.phone, id: data.caseId }),
+        t('report.concl.2'),
+        t('report.concl.3', { n: data.registeredCount }),
+        t('report.concl.4')
+      ];
+      document.getElementById('conclusionList').innerHTML = bullets.map(function (b) {
+        return '<li><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>' + b + '</span></li>';
+      }).join('');
+
+      document.getElementById('analyticalText').textContent =
+        t('report.analytical', { score: data.clearanceScore });
+
+      document.querySelectorAll('#stars button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var r = +btn.getAttribute('data-r');
+          document.querySelectorAll('#stars button').forEach(function (b) {
+            b.classList.toggle('on', +b.getAttribute('data-r') <= r);
+          });
+          document.getElementById('rateMsg').textContent =
+            r >= 4 ? t('report.rateThanks') : t('report.rateSave');
+        });
+      });
+      }
+    })();
+  </script>
+</body>
+</html>

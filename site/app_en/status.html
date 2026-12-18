@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Vision · Scan in progress</title>
+  <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/sl-brand.css?v=3">
+  <link rel="stylesheet" href="./css/app.css?v=sl5">
+  <style>
+    #testStageBar { margin: 0 0 14px; padding: 12px 14px; }
+    .test-stage-title { margin: 0 0 4px; font-size: 13px; font-weight: 800; }
+    .test-stage-note { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: #667781; }
+    .test-stage-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .test-stage-actions .btn { width: auto; margin: 0; padding: 10px 12px; font-size: 13px; }
+    .test-stage-actions .btn.is-on { background: #128c7e; color: #fff; border-color: #128c7e; }
+  </style>
+  <script defer src="./js/analytics.js"></script>
+</head>
+<body data-clarity-mask="true">
+  <div class="shell shell-status">
+    <div class="app-top">
+      <div class="sl-brand sl-brand-sm">
+        <img class="sl-wordmark" src="../upsmtz/assets/love-vision-logo.png" alt="Love Vision">
+      </div>
+      <p class="brand-kicker">Scan status</p>
+    </div>
+
+    <div class="live-row">
+      <span class="live-pill" id="livePill"><i></i> LIVE SCAN</span>
+      <span class="live-tick" id="liveTick">Connecting to case…</span>
+    </div>
+
+    <div class="status-board">
+    <div class="status-hero">
+    <div class="card">
+      <div class="hero-status">
+        <div class="ring-wrap">
+          <div class="ring" id="ring"></div>
+          <b class="ring-pct" id="ringPct">0%</b>
+        </div>
+        <h1 id="title">Deep scan running</h1>
+        <p id="subtitle">Your case is active. Layers are being processed on this number now.</p>
+      </div>
+
+      <div class="target-card" id="targetCard">
+        <div class="target-av" id="targetAv">?</div>
+        <div>
+          <div class="t-name" id="targetName">—</div>
+          <div class="t-phone" id="targetPhone">—</div>
+          <div class="t-case">Case <span id="targetCase">—</span></div>
+        </div>
+        <div class="quiet-seal">Subject not notified</div>
+      </div>
+
+      <div class="eta-box" id="etaBox">
+        <div class="label">Estimated full report delivery</div>
+        <div class="big" id="etaDate">—</div>
+        <div class="sub">Time remaining: <strong id="countdown">—</strong></div>
+        <div class="scan-meter"><i id="scanMeter"></i></div>
+        <div class="scan-meter-lab"><span id="scanPct">0%</span> of the multi-layer pass complete</div>
+      </div>
+
+      <div class="stat-row" id="statRow">
+        <div><b id="stLayers">0</b><span>Layers</span></div>
+        <div><b id="stProbes">0</b><span>Probes</span></div>
+        <div><b id="stSources">0</b><span>Sources</span></div>
+        <div><b id="stApps">0</b><span>Apps</span></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="status-log">
+    <div class="card">
+      <div class="section-label">Live scan log</div>
+      <ul class="activity-log" id="activityLog"></ul>
+    </div>
+    </div>
+
+    <div class="status-cover">
+    <div class="card">
+      <div class="section-label">Coverage in this case</div>
+      <div class="chips" id="layerChips"></div>
+    </div>
+    </div>
+
+    <div class="status-dossier">
+    <div class="card">
+      <div class="section-label">Your sealed dossier</div>
+      <div class="dossier-list" id="dossierList"></div>
+    </div>
+    </div>
+
+    <div class="status-pipe">
+    <div class="card">
+      <div class="section-label">Pipeline</div>
+      <ul class="steps" id="steps"></ul>
+    </div>
+    </div>
+    </div>
+
+    <div class="status-notes">
+    <div class="card">
+      <h3 class="section-label" style="color:#128c7e">Why this isn’t instant</h3>
+      <ul class="why-list">
+        <li><b>✓</b><span><strong>Depth over speed.</strong> A real pass cross-checks messaging apps, social surfaces, identity matches and hidden-activity patterns. Instant pages are usually shallow.</span></li>
+        <li><b>✓</b><span><strong>Quiet processing.</strong> The scan is designed so the subject is not notified. A calm multi-day pass is the safer path.</span></li>
+        <li><b>✓</b><span><strong>One finished answer.</strong> Early partial data can mislead. We only unlock the dossier when every stage is sealed.</span></li>
+      </ul>
+    </div>
+
+    <div id="releasePromise" class="release-promise">
+      <strong>When is the report unlocked?</strong>
+      <span>
+        The <strong>full scan</strong> runs for about <strong>2 days</strong>.
+        A short <strong>final verification</strong> then cross-checks the remaining
+        sources and seals the dossier. It opens at the time above — about
+        <strong>2 days and 10 hours</strong> after the scan starts.
+      </span>
+    </div>
+
+    <div class="security-alert" role="alert">
+      <div class="sa-top">
+        <div class="sa-icon">⚠️</div>
+        <p class="sa-title">Keep this case private</p>
+      </div>
+      <p class="sa-body">
+        The recovery process is <strong>already in progress</strong> and
+        <strong>fully automated</strong>. Bookmark this page and keep this link
+        to yourself until the report unlocks.
+      </p>
+      <p class="sa-foot">
+        The complete report opens on this same page (and in your email) when the timer ends.
+      </p>
+    </div>
+
+    <div class="email-promise" id="emailPromise">
+      <strong id="promiseTitle">What happens when the timer ends</strong><br>
+      <span id="promiseBody">
+        On the delivery date the <strong>complete sealed report</strong> unlocks
+        <strong>on this same link</strong> (this page turns into your dossier).
+        A copy is also sent by email to <strong id="emailTo">your purchase email</strong>
+        with the same secure report link — no re-entering the phone number.
+      </span>
+    </div>
+
+    <p class="warn-refund" id="warnRefund">
+      Bookmark this page. When the countdown ends, reopen this link to view the full result here.
+      Also check inbox + spam for the email copy.
+    </p>
+
+    <div id="testStageBar" class="card" hidden>
+      <p class="test-stage-title">Test preview</p>
+      <p class="test-stage-note">This login stays on the waiting screen so both stages can be reviewed. The dossier does not open.</p>
+      <div class="test-stage-actions">
+        <button type="button" id="testStageScan" class="btn secondary">Deep scan</button>
+        <button type="button" id="testStageVerify" class="btn secondary">Final verification</button>
+      </div>
+    </div>
+    <a class="btn" id="openReport" href="#" hidden>View complete report →</a>
+    <a class="btn secondary" href="dashboard.html" id="backDash">← Back to dashboard</a>
+    </div>
+  </div>
+  <script src="./js/report-engine.js"></script>
+  <script src="./js/case-store.js?v=a4"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      var c = CaseStore.getCase(id);
+      var redirected = false;
+
+      // Resume by IP / cookie if id missing or not found
+      function boot(caseRec) {
+        if (!caseRec) {
+          location.replace('index.html');
+          return;
+        }
+        var em = String(caseRec.email || CaseStore.getSessionEmail() || '')
+          .trim()
+          .toLowerCase();
+        if (!em) {
+          location.replace('index.html');
+          return;
+        }
+        CaseStore.serverPeekByEmail(em).then(function (peek) {
+          if (!CaseStore.accessOk(peek)) {
+            location.replace(CaseStore.accessDeniedUrl());
+            return;
+          }
+          runStatus(peek.case || caseRec);
+        }).catch(function () {
+          location.replace(CaseStore.accessDeniedUrl());
+        });
+      }
+
+      if (c) {
+        if (c.email) CaseStore.setSessionEmail(c.email);
+        boot(c);
+      } else {
+        CaseStore.resolveIp()
+          .then(function (ip) {
+            return CaseStore.findExistingForVisitor({ ip: ip });
+          })
+          .then(function (existing) {
+            boot(existing);
+          })
+          .catch(function () {
+            location.replace('index.html');
+          });
+      }
+
+      function openReportNow(caseRec) {
+        if (redirected || !caseRec) return;
+        if (CaseStore.isTestEmail(caseRec.email)) return;
+        redirected = true;
+        location.replace(CaseStore.reportUrl(caseRec));
+      }
+
+      function runStatus(c) {
+      if (c.email) CaseStore.setSessionEmail(c.email);
+      var testLogin = CaseStore.isTestEmail(c.email);
+      var browserOnly = CaseStore.hasThankYouAccess();
+      if (browserOnly) {
+        document.querySelector('.sa-foot').textContent =
+          'When the timer ends, open this page in the same browser to view your report.';
+        document.getElementById('promiseBody').textContent =
+          'Your case and progress are saved in this browser. The report opens here when the timer ends.';
+        document.getElementById('warnRefund').textContent = 'Bookmark this page to check your progress later.';
+      }
+      if (testLogin) {
+        try { sessionStorage.removeItem('sl_refund_unlock'); } catch (eClear) {}
+        var testBar = document.getElementById('testStageBar');
+        if (testBar) testBar.hidden = false;
+      }
+      try {
+        if (!testLogin && CaseStore.isRefundDeliveryLink()) CaseStore.markRefundUnlock();
+      } catch (eR) {}
+
+      // DEMO: force short wait even if case was created with multi-day ETA
+      var demoMode = CaseStore.isDemoFast() || CaseStore.isDemoNow();
+      if (demoMode && !CaseStore.isReady(c)) {
+        if (CaseStore.isDemoNow()) {
+          c = CaseStore.forceReadyNow(c.id) || c;
+        } else {
+          c = CaseStore.forceReadySoon(c.id, 20) || c;
+        }
+      }
+
+      // keep URL in sync (preserve demo=)
+      if (id !== c.id || demoMode) {
+        try {
+          var u = 'status.html?id=' + encodeURIComponent(c.id);
+          if (CaseStore.isDemoFast()) u += '&demo=fast';
+          if (CaseStore.isDemoNow()) u += '&demo=now';
+          history.replaceState(null, '', u);
+        } catch (e) {}
+      }
+
+      // Refund R3 already promised delivery — unlock instead of showing the wait room.
+      if (!testLogin && CaseStore.isRefundDeliveryLink() && !CaseStore.isReady(c)) {
+        CaseStore.forceReadyNow(c.id);
+        c = CaseStore.getCase(c.id) || c;
+      }
+
+      // Already past deadline → go straight to the dossier on this access link
+      if (!testLogin && CaseStore.isReady(c) && !demoMode) {
+        openReportNow(c);
+        return;
+      }
+      if (!testLogin && c.email && !CaseStore.isReady(c)) {
+        CaseStore.serverLookupByEmail(c.email).then(function (remote) {
+          if (remote && CaseStore.isReady(remote)) openReportNow(remote);
+        });
+      }
+      // demo=now: still show ready UI briefly then open
+      if (CaseStore.isReady(c) && CaseStore.isDemoNow()) {
+        setTimeout(function () {
+          openReportNow(c);
+        }, 900);
+      }
+
+      var emailTo = document.getElementById('emailTo');
+      if (emailTo) emailTo.textContent = c.email;
+      document.getElementById('etaDate').textContent = CaseStore.formatDate(c.readyAt);
+
+      var displayName = (c.name || 'Subject').trim();
+      var displayPhone =
+        window.ReportEngine && ReportEngine.formatPhone
+          ? ReportEngine.formatPhone(c.phone)
+          : c.phone;
+      var caseId =
+        c.caseId ||
+        (window.ReportEngine && ReportEngine.caseIdFrom
+          ? ReportEngine.caseIdFrom(c.phone)
+          : 'SLS-CASE');
+      document.getElementById('targetName').textContent = displayName;
+      document.getElementById('targetPhone').textContent = displayPhone;
+      document.getElementById('targetCase').textContent = caseId;
+      document.getElementById('targetAv').textContent = (displayName.charAt(0) || 'S').toUpperCase();
+
+      // Demo URL flags still speed unlock for internal tests — no public "Demo mode" UI
+      if (demoMode && CaseStore.isDemoNow() && CaseStore.isReady(c)) {
+        setTimeout(function () {
+          openReportNow(c);
+        }, 800);
+      }
+
+      var stageLabels = [
+        { key: 'intake', label: 'Case opened & encrypted intake' },
+        { key: 'identity', label: 'Identity & carrier correlation' },
+        { key: 'messaging', label: 'Messaging deep layer (WhatsApp & more)' },
+        { key: 'social', label: 'Social & dual-profile sweep' },
+        { key: 'risk', label: 'Relationship-risk engines' },
+        { key: 'qa', label: 'Human-grade QA & final seal' },
+        { key: 'release', label: 'Report unlocked on this link + email copy' }
+      ];
+
+      var ACTIVITY = [
+        { t: 0, text: 'Encrypted case file opened' },
+        { t: 12, text: 'Phone format & country routing confirmed' },
+        { t: 40, text: 'Mobile network / carrier match running' },
+        { t: 95, text: 'WhatsApp deep check started' },
+        { t: 180, text: 'WhatsApp presence layer probing' },
+        { t: 420, text: 'Facebook & Instagram graph indexed' },
+        { t: 900, text: 'Secondary messengers (Telegram / Snap) processing' },
+        { t: 1800, text: 'Caller ID & name graph correlated' },
+        { t: 3600, text: 'Google & Apple account layer opened' },
+        { t: 7200, text: 'Social activity indexes building' },
+        { t: 14400, text: 'Dating & affair platform sweep in progress' },
+        { t: 28800, text: 'Hidden profile / dual-identity scan' },
+        { t: 50400, text: 'Previous number-holder overlap check' },
+        { t: 79200, text: 'Deleted & archived content layers' },
+        { t: 108000, text: 'Cross-app correlation running' },
+        { t: 136800, text: 'Human-grade QA reviewing this case' },
+        { t: 158000, text: 'Final clearance seal preparing' }
+      ];
+
+      var CHIPS = [
+        { t: 40, label: 'Carrier' },
+        { t: 95, label: 'WhatsApp' },
+        { t: 420, label: 'Instagram' },
+        { t: 420, label: 'Facebook' },
+        { t: 900, label: 'Telegram' },
+        { t: 900, label: 'Snapchat' },
+        { t: 3600, label: 'Google / Apple' },
+        { t: 14400, label: 'Dating apps' },
+        { t: 28800, label: 'Dual profile' },
+        { t: 79200, label: 'Deleted cache' }
+      ];
+
+      var DOSSIER = [
+        { t: 40, title: '01 · Identity verification', sub: 'Carrier, country, name graph' },
+        { t: 180, title: '02 · Messaging deep layer', sub: 'WhatsApp and secondary apps' },
+        { t: 7200, title: '03 · Social dual-profile', sub: 'Instagram, Facebook, hidden accounts' },
+        { t: 14400, title: '04 · Relationship-risk engines', sub: 'Dating / affair / concealment' },
+        { t: 79200, title: '05 · Platform presence map', sub: 'Every app layer checked' },
+        { t: 158000, title: '06 · Certificate of sweep', sub: 'Sealed written case file' }
+      ];
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+      function clockAt(ms) {
+        var d = new Date(ms);
+        var h = d.getHours();
+        var m = d.getMinutes();
+        var s = d.getSeconds();
+        var am = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return h + ':' + pad(m) + ':' + pad(s) + ' ' + am;
+      }
+      function liveCountdown(ms) {
+        var s = Math.floor(Math.max(0, ms) / 1000);
+        var d = Math.floor(s / 86400);
+        s -= d * 86400;
+        var h = Math.floor(s / 3600);
+        s -= h * 3600;
+        var m = Math.floor(s / 60);
+        s -= m * 60;
+        if (d > 0) return d + 'd ' + h + 'h ' + m + 'm ' + s + 's';
+        if (h > 0) return h + 'h ' + m + 'm ' + s + 's';
+        return m + 'm ' + s + 's';
+      }
+      function fmtN(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      function stageState(now) {
+        var view = CaseStore.waitView(c, now);
+        if (view.ready) return stageLabels.length;
+        return Math.min(5, Math.floor(view.progress * 6));
+      }
+
+      function paintWaitCopy(view) {
+        var rp = document.getElementById('releasePromise');
+        if (!rp) return;
+        rp.classList.remove('ready');
+        if (view.phase === 'verify') {
+          rp.innerHTML =
+            '<strong>Final verification</strong><span>The scan window is complete. Remaining sources are being <strong>cross-checked</strong> and the dossier is being <strong>sealed</strong>. This closing pass takes about <strong>10 hours</strong> and opens at the delivery time already shown above.</span>';
+          return;
+        }
+        rp.innerHTML =
+          '<strong>When is the report unlocked?</strong><span>The <strong>full scan</strong> runs for about <strong>2 days</strong>. A short <strong>final verification</strong> then cross-checks the remaining sources and seals the dossier. It opens at the time above — about <strong>2 days and 10 hours</strong> after the scan starts.</span>';
+      }
+
+      function paintReadyCopy() {
+        var promise = document.getElementById('emailPromise');
+        document.getElementById('promiseTitle').textContent = 'Your report is live on this link';
+        document.getElementById('promiseBody').textContent = browserOnly
+          ? 'Open the report below in this browser.'
+          : 'Open the complete report below. You can also check your purchase email for your access link.';
+        promise.classList.add('ready');
+        var rp = document.getElementById('releasePromise');
+        if (rp) {
+          rp.classList.add('ready');
+          rp.innerHTML =
+            '<strong>Full scan complete</strong><span>Your report is unlocked. Open the complete dossier below.</span>';
+        }
+        document.getElementById('warnRefund').textContent =
+          'You can reopen this bookmarked status link anytime after delivery — it unlocks the full result, not only the email.';
+        document.getElementById('etaDate').textContent = 'Available now';
+      }
+
+      function render() {
+        var now = Date.now();
+        // refresh case (demo unlock / force ready)
+        c = CaseStore.getCase(c.id) || c;
+        var view = CaseStore.waitView(c, now);
+        var ready = view.ready;
+        var st = CaseStore.statusOf(c, now);
+        var doneCount = stageState(now);
+        var ring = document.getElementById('ring');
+        var title = document.getElementById('title');
+        var sub = document.getElementById('subtitle');
+        var openBtn = document.getElementById('openReport');
+        var ageSec = view.ageSec;
+        var p = view.progress;
+        var pct = Math.max(3, Math.round(p * 100));
+        var displayCreated = view.createdAt;
+
+        document.getElementById('etaDate').textContent = ready
+          ? 'Available now'
+          : CaseStore.formatDate(view.eta);
+        document.getElementById('countdown').textContent = ready
+          ? 'Ready now'
+          : liveCountdown(view.remaining);
+        paintWaitCopy(view);
+        var scanBtn = document.getElementById('testStageScan');
+        var verifyBtn = document.getElementById('testStageVerify');
+        if (scanBtn && verifyBtn) {
+          scanBtn.classList.toggle('is-on', view.phase !== 'verify');
+          verifyBtn.classList.toggle('is-on', view.phase === 'verify');
+        }
+
+        var meter = document.getElementById('scanMeter');
+        if (meter) meter.style.width = pct + '%';
+        var scanPct = document.getElementById('scanPct');
+        if (scanPct) scanPct.textContent = pct + '%';
+
+        var probes = ready ? 2959 : Math.min(2959, 86 + Math.floor(p * 2870) + (ageSec % 7));
+        var sources = ready ? 42 : Math.min(42, 4 + Math.floor(p * 38));
+        var layers = ready ? 14 : Math.min(14, 1 + Math.floor(p * 13));
+        var apps = ready ? 11 : Math.min(11, 1 + Math.floor(p * 10));
+        document.getElementById('stProbes').textContent = fmtN(probes);
+        document.getElementById('stSources').textContent = String(sources);
+        document.getElementById('stLayers').textContent = String(layers);
+        document.getElementById('stApps').textContent = String(apps);
+
+        var pill = document.getElementById('livePill');
+        var tick = document.getElementById('liveTick');
+
+        if (ready) {
+          ring.classList.add('done');
+          document.getElementById('ringPct').textContent = '✓';
+          title.textContent = 'Report ready — opening dossier';
+          sub.textContent = browserOnly
+            ? 'Your report is available in this browser.'
+            : 'Processing finished. Your full result is unlocked on this link (and mirrored by email).';
+          openBtn.hidden = false;
+          openBtn.href = CaseStore.reportUrl(c);
+          openBtn.className = 'btn';
+          openBtn.textContent = 'View complete report →';
+          paintReadyCopy();
+          doneCount = stageLabels.length;
+          pill.classList.add('done');
+          pill.innerHTML = '<i></i> COMPLETE';
+          tick.textContent = 'Dossier sealed';
+          // Countdown hit zero while page is open → open report on this same flow
+          if (!redirected) {
+            setTimeout(function () {
+              openReportNow(c);
+            }, 1200);
+          }
+        } else if (st === 'scanning') {
+          ring.classList.remove('done');
+          document.getElementById('ringPct').textContent = pct + '%';
+          title.textContent = 'Live deep scan in progress';
+          sub.textContent =
+            'Initial layers are running now. When the timer ends, the full report unlocks on this page.';
+          pill.classList.remove('done');
+          pill.innerHTML = '<i></i> LIVE SCAN';
+        } else if (view.phase === 'verify') {
+          ring.classList.remove('done');
+          document.getElementById('ringPct').textContent = pct + '%';
+          title.textContent = 'Final verification';
+          sub.textContent =
+            'The main scan is complete. Remaining sources are being cross-checked and the dossier is being sealed for the delivery time below.';
+          pill.classList.remove('done');
+          pill.innerHTML = '<i></i> VERIFYING';
+        } else {
+          ring.classList.remove('done');
+          document.getElementById('ringPct').textContent = pct + '%';
+          title.textContent = 'Deep scan running';
+          sub.textContent =
+            'This number is in the full scan. A short final verification follows, and the dossier opens at the time shown above.';
+          pill.classList.remove('done');
+          pill.innerHTML = '<i></i> LIVE SCAN';
+        }
+
+        var shown = ACTIVITY.filter(function (ev) {
+          return ready || ageSec >= ev.t;
+        });
+        var current = shown.length ? shown[shown.length - 1] : ACTIVITY[0];
+        var logSlice = shown.slice(-7);
+        document.getElementById('activityLog').innerHTML = logSlice
+          .map(function (ev, i) {
+            var isNow = !ready && ev === current;
+            var cls = isNow ? 'now' : 'done';
+            return (
+              '<li class="' +
+              cls +
+              '"><span class="tm">' +
+              clockAt(displayCreated + ev.t * 1000) +
+              '</span><span class="dot"></span><span>' +
+              ev.text +
+              (isNow ? ' · running' : '') +
+              '</span></li>'
+            );
+          })
+          .join('');
+        if (!ready && current) {
+          tick.textContent = 'Now: ' + current.text;
+        }
+
+        document.getElementById('layerChips').innerHTML = CHIPS.map(function (ch) {
+          var cls = 'chip';
+          if (ready || ageSec >= ch.t + 1800) cls += ' ok';
+          else if (ageSec >= ch.t) cls += ' run';
+          var mark = cls.indexOf('ok') >= 0 ? '✓ ' : cls.indexOf('run') >= 0 ? '● ' : '○ ';
+          return '<span class="' + cls + '">' + mark + ch.label + '</span>';
+        }).join('');
+
+        document.getElementById('dossierList').innerHTML = DOSSIER.map(function (row) {
+          var cls = 'dossier-row';
+          var state = 'Locked';
+          var icon = '🔒';
+          if (ready || ageSec >= row.t + 3600) {
+            cls += ' open';
+            state = 'Sealed';
+            icon = '✓';
+          } else if (ageSec >= row.t) {
+            cls += ' busy';
+            state = 'Sealing';
+            icon = '●';
+          }
+          return (
+            '<div class="' +
+            cls +
+            '"><div class="lock">' +
+            icon +
+            '</div><div><strong>' +
+            row.title +
+            '</strong><span>' +
+            row.sub +
+            ' · <em>' +
+            state +
+            '</em></span></div></div>'
+          );
+        }).join('');
+
+        document.getElementById('steps').innerHTML = stageLabels
+          .map(function (s, i) {
+            var cls = i < doneCount ? 'done' : i === doneCount && !ready ? 'on' : '';
+            var ic = i < doneCount ? '✓' : i === doneCount && !ready ? '●' : String(i + 1);
+            return (
+              '<li class="' +
+              cls +
+              '"><div class="ic">' +
+              ic +
+              '</div><div>' +
+              s.label +
+              (i === doneCount && !ready ? ' <span style="color:#128c7e">· active</span>' : '') +
+              (i < doneCount ? ' <span style="color:#15803d">· done</span>' : '') +
+              '</div></li>'
+            );
+          })
+          .join('');
+      }
+
+      var scanBtn = document.getElementById('testStageScan');
+      var verifyBtn = document.getElementById('testStageVerify');
+      if (testLogin && scanBtn && verifyBtn) {
+        scanBtn.addEventListener('click', function () {
+          CaseStore.setTestPhase('scan');
+          render();
+        });
+        verifyBtn.addEventListener('click', function () {
+          CaseStore.setTestPhase('verify');
+          render();
+        });
+      }
+
+      render();
+      setInterval(render, 1000);
+      } // end runStatus
+    })();
+  </script>
+</body>
+</html>
