@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parrilla da área gourmet – 3D</title>
+<style>
+:root{--bg:#f4f2ee;--ink:#1d1d1b;--mut:#6b6b66;--acc:#c2541b;--card:#fff;--line:#e2ded6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:16px 18px 6px}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
+#wrap{position:relative;height:66vh;min-height:380px;margin:8px 12px;border-radius:14px;overflow:hidden;background:#e7e9ec}
+#c{width:100%;height:100%;display:block;touch-action:none}
+#hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#444;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:8px}
+#lbBtn{position:absolute;left:10px;top:10px;font-size:13px;padding:6px 11px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#msg{position:absolute;right:10px;top:10px;max-width:60%;font-size:12px;color:#444;background:rgba(255,255,255,.9);padding:5px 9px;border-radius:8px;display:none}
+.ctl{padding:2px 12px 0}
+.grp{margin:8px 0}
+.grp b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{background:var(--card);margin:12px;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+section h2{font-size:16px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mut);width:42%}
+ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+.note{font-size:13px;color:var(--mut);line-height:1.45}
+.tbc{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Parrilla + coifa – estudo 3D</h1>
+  <p>Parrilla embutida com 3 grelhas de 30 cm, chapa preta no fundo sustentando a coifa preta assimétrica, tampa que vira bancada. Parede preta à direita. Medidas em metros; itens em <span class="tbc">laranja</span> ainda a confirmar.</p>
+</header>
+
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="hint">Arraste para girar · pinça para zoom</div>
+  <div id="msg"></div>
+  <button id="lbBtn" data-k="labels" data-t="1">Nomes</button>
+</div>
+
+<div class="ctl">
+  <div class="grp"><b>Vista</b><div class="chips">
+    <button data-k="view" data-v="persp">Perspectiva</button>
+    <button data-k="view" data-v="front">Frente</button>
+    <button data-k="view" data-v="top">Grelha</button>
+    <button data-k="view" data-v="under">Por baixo</button>
+    <button data-k="view" data-v="cut">Corte no meio</button>
+  </div></div>
+  <div class="grp"><b>Armário</b><div class="chips">
+    <button data-k="cab" data-v="closed">Fechado</button>
+    <button data-k="cab" data-v="open">Aberto</button>
+    <button data-k="cab" data-v="none">Sem portas</button>
+  </div></div>
+  <div class="grp"><b>Tampa</b><div class="chips">
+    <button data-k="lid" data-v="closed">Fechada (bancada)</button>
+    <button data-k="lid" data-v="hung">Pendurada na chapa</button>
+    <button data-k="lid" data-v="off">Guardada</button>
+  </div></div>
+  <div class="grp"><b>Fogo</b><div class="chips">
+    <button data-k="fire" data-v="half">Família (meio cocho)</button>
+    <button data-k="fire" data-v="full">Festa (cocho cheio)</button>
+  </div></div>
+  <div class="grp"><b>3º módulo</b><div class="chips">
+    <button data-k="m3" data-v="chapa">Chapa lisa</button>
+    <button data-k="m3" data-v="fine">Barras finas</button>
+  </div></div>
+  <div class="grp"><b>Mostrar</b><div class="chips">
+    <button data-k="hood" data-t="1">Coifa</button>
+    <button data-k="wind" data-t="1">Quebra-ventos</button>
+    <button data-k="upper" data-t="1">Meias-grelhas</button>
+    <button data-k="food" data-t="1">Comida</button>
+    <button data-k="xray" data-t="1">Granito transparente</button>
+    <button data-k="person" data-t="1">Pessoa 1,77 m</button>
+    <button data-k="labels" data-t="1">Nomes e medidas</button>
+  </div></div>
+</div>
+
+<section>
+  <h2>Parrilla</h2>
+  <table>
+    <tr><td>Bancada</td><td>0,90 m de altura · 0,61 m da faixa de trás até a frente</td></tr>
+    <tr><td>Altura da grelha</td><td>0,95 m (moldura 5 cm acima da pedra)</td></tr>
+    <tr><td>Cocho (embutido)</td><td>0,94 × 0,42 m por fora · de 6 cm a 1,00 m da parede preta · tijolo do fundo a ~20 cm da grelha (como a churrasqueira de hoje com a grelha argentina)</td></tr>
+    <tr><td>Moldura de inox</td><td>0,99 × 0,48 m · 3–4 cm da parede preta</td></tr>
+    <tr><td>Grelhas</td><td>3 módulos de 0,30 × 0,40 m = 0,90 × 0,40 m · 2 em V + 1 vaga para chapa lisa (aço carbono 6 mm) ou barras finas</td></tr>
+    <tr><td>Brasa até a grelha</td><td>~14 cm com o carvão direto no tijolo · para mais calor, um tijolo refratário solto embaixo do carvão</td></tr>
+    <tr><td>Quebra-ventos</td><td>25 cm dos dois lados, de encaixe (tirar com a churrasqueira fria)</td></tr>
+    <tr><td>Grelha superior</td><td>2 meias-grelhas de 0,45 × 0,18 m numa barra traseira apoiada em 2 postinhos · alturas de 15 e 22 cm</td></tr>
+    <tr><td>Tampa</td><td>Peça única 1,00 × 0,49 m, sem dobradiça · no uso fica pendurada em 2 ganchos na chapa preta</td></tr>
+    <tr><td>Isolamento</td><td>Fundo e laterais duplos (manta cerâmica 25 mm entre chapas) · chapa defletora 4 cm abaixo do berço · nicho ventilado (entrada embaixo, saída em cima) · placa cimentícia na madeira a até ~15 cm</td></tr>
+    <tr><td>Dilatação e água</td><td>Cocho fixo num ponto e furos oblongos no resto · plaquetas assentadas a seco com juntas · dreno 3/4" com tampão no ponto mais baixo</td></tr>
+    <tr><td>Fixação</td><td>Berço galvanizado sobre 4 pés no fundo de alvenaria do armário (não carrega a mureta)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Chapa do fundo e coifa</h2>
+  <table>
+    <tr><td>Chapa preta do fundo</td><td>~1,20 m, do topo da faixa de granito (1,07 m) até a coifa (1,85 m) · aço galvanizado pintado ou inox · presa na parede do lavabo (cantoneira) e na mureta de 14 cm · 15 cm de folga até a cerca viva</td></tr>
+    <tr><td>Coifa</td><td>Preta · caixa reta embaixo ~1,20 × 0,75 m (passa ~15 cm da moldura), saia de 30 cm + saia extra de 15 cm no lado da pia (metade de trás) · lado aberto inclinado · sobe reta do lado da parede · presa na parede do lavabo e na chapa, travada na viga · pintura com laudo ≥ 400 °C ou interior em inox · LED IP65 embutido</td></tr>
+    <tr><td>Borda de baixo da coifa</td><td>1,85 m do piso (90 cm acima da grelha), para não bater a cabeça</td></tr>
+    <tr><td>Filtro</td><td>Inox tipo chicana, inclinado, no alto da caixa, com calha e copinho de gordura</td></tr>
+    <tr><td>Duto e saída</td><td>Duto atual 20×20 · espaço e ponto de energia para exaustor embutido na coluna, se a tiragem natural não der conta · <span class="tbc">conferir passagem pelo forro (folga, manta, placa cimentícia) e tela corta-fagulha no topo</span></td></tr>
+    <tr><td>Tomada</td><td><span class="tbc">Posição a confirmar · não pode ficar atrás da chapa nem embaixo da coifa</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Marmorista e marcenaria</h2>
+  <ul>
+    <li><b>Recorte no granito:</b> ~0,96 × 0,44 m (folga de 8–10 mm para dilatação, com cordão cerâmico), cantos arredondados, começando a ~5 cm da parede preta. Conferir a trinca existente; reforçar a faixa da frente por baixo com cantoneira.</li>
+    <li>Moldura apoiada em papel cerâmico; silicone de alta temperatura só como vedação na borda externa.</li><li><b>Parede do lavabo:</b> conferir cano e fiação antes de furar; rejunte epóxi preto na faixa perto do fogo.</li><li><b>Tomada:</b> mudar para ~60 cm do cocho, sobre os gavetões, com tampa e DR.</li>
+    <li><b>Filete de madeira junto à parede preta:</b> recortar só o topo (~30 cm), por dentro do armário. A pedra lateral antiga (2 cm) fica, com manta cerâmica.</li>
+    <li><b>Lateral da portinha:</b> não mexe. Depois dela, gavetões e a pia ~90 cm adiante.</li>
+  </ul>
+  <p class="note">Estudo visual. Medidas a confirmar no local com o serralheiro antes de cortar. Cores de portas e gavetões ilustrativas.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const wrap=document.getElementById('wrap'), cv=document.getElementById('c'), msg=document.getElementById('msg');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe7e9ec);
+scene.scale.x=-1;
+const camera=new THREE.PerspectiveCamera(38,1,0.01,40);
+const controls=new THREE.OrbitControls(camera,cv);
+controls.enableDamping=true; controls.dampingFactor=0.1;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a80,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.7);
+sun.position.set(2.5,4,3); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:0.5,far:12}); sun.shadow.bias=-0.0005;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.3); fill.position.set(-1,1.5,3); scene.add(fill);
+const glow=new THREE.PointLight(0xff6a1a,0.8,0.7); scene.add(glow);
+
+const DS=THREE.DoubleSide;
+const M=(c,r=0.6,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m,side:DS},o));
+const mat={
+  wall:M(0xf0ede7,0.95), tile:M(0x1b1c1e,0.3,0.05), floor:M(0xd9d4ca,0.8),
+  gran:M(0x141414,0.25,0.1), inox:M(0xc7ccd1,0.35,0.55), inoxD:M(0x8e959b,0.4,0.5),
+  steel:M(0x2a2b2d,0.55,0.5), brick:M(0xd8a159,0.95), brick2:M(0xcf9550,0.95),
+  coal:M(0x1b1b1b,0.95), ember:M(0x3a1406,0.8,0,{emissive:0xff4a00,emissiveIntensity:0.9}),
+  galv:M(0x9aa3a8,0.5,0.4), manta:M(0xf6f4ee,1), wood:M(0xb27c50,0.7), woodIn:M(0xc89a6e,0.8),
+  conc:M(0xbdbab3,0.95), cut:M(0xe2412a,0.6,0,{transparent:true,opacity:0.35,depthWrite:false}),
+  meat:M(0x7d2f22,0.8), fat:M(0xe8d2b0,0.8), cheese:M(0xe8b94a,0.6), bread:M(0xc98f4e,0.85),
+  person:M(0x7f8a99,0.8,0,{transparent:true,opacity:0.55}), dark:M(0x111111,0.9), white:M(0xffffff,0.5),
+  black:M(0x232425,0.55,0.35), ceil:M(0x6b4426,0.8), beam:M(0x5a381f,0.8), green:M(0x3f6b3a,0.95), green2:M(0x55803f,0.95)
+};
+function bx(x0,x1,y0,y1,z0,z1,m,p){const g=new THREE.BoxGeometry(Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));const o=new THREE.Mesh(g,m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=true;o.receiveShadow=true;(p||scene).add(o);return o;}
+function grp(){const g=new THREE.Group();scene.add(g);return g;}
+function quad(a,b,c,d,m,p){const g=new THREE.BufferGeometry();const v=[...a,...b,...c,...a,...c,...d];g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;(p||scene).add(o);return o;}
+function frustum(b,t,m,p){const B=[[b[0],b[4],b[2]],[b[1],b[4],b[2]],[b[1],b[4],b[3]],[b[0],b[4],b[3]]],T=[[t[0],t[4],t[2]],[t[1],t[4],t[2]],[t[1],t[4],t[3]],[t[0],t[4],t[3]]];
+  for(let i=0;i<4;i++){const j=(i+1)%4;quad(B[i],B[j],T[j],T[i],m,p);}}
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+const XE=3.25, HC=2.70;
+bx(-0.6,XE+0.4,-0.02,0,-1.0,2.4,mat.floor);
+bx(-0.15,XE+0.2,0,1.07,-0.15,0,mat.wall);
+bx(-0.15,0,0,HC,0,1.2,mat.tile);
+(function(){const c=document.createElement('canvas');c.width=512;c.height=512;const k=c.getContext('2d');
+  k.fillStyle='#6a6a68';k.fillRect(0,0,512,512);const tw=256,th=128,g=6;
+  for(let r=0;r<4;r++){const off=(r%2)*tw/2;for(let i=-1;i<3;i++){const x=i*tw+off+g/2,y=r*th+g/2,w=tw-g,h=th-g;
+    k.fillStyle='#1d1e20';k.fillRect(x,y,w,h);k.fillStyle='#3a3b3e';k.fillRect(x,y,w,7);k.fillRect(x,y,7,h);
+    k.fillStyle='#0d0d0e';k.fillRect(x,y+h-7,w,7);k.fillRect(x+w-7,y,7,h);k.fillStyle='#26272a';k.fillRect(x+10,y+10,w-20,h-20);}}
+  const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1.2/0.4,HC/0.4);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.2,HC),new THREE.MeshStandardMaterial({map:tex,roughness:0.35,metalness:0.05,side:THREE.DoubleSide}));
+  m.rotation.y=Math.PI/2;m.position.set(0.002,HC/2,0.6);m.receiveShadow=true;scene.add(m);})();
+bx(-0.25,XE+0.4,HC,HC+0.04,-0.9,1.5,mat.ceil);
+for(let x=0.2;x<XE+0.3;x+=0.55)bx(x-0.04,x+0.04,HC-0.10,HC,-0.9,1.5,mat.beam);
+for(let i=0;i<9;i++){const x=0.15+i*0.36;bx(x-0.2,x+0.2,0.6,1.9+rnd()*0.5,-0.75,-0.35,i%2?mat.green:mat.green2);}
+
+const G=grp();
+const T0=0.87,T1=0.90;
+bx(0,XE,T0,T1,0.02,0.13,mat.gran,G);
+bx(0,XE,T0,T1,0.55,0.63,mat.gran,G);
+bx(0,0.06,T0,T1,0.13,0.55,mat.gran,G);
+bx(1.00,2.30,T0,T1,0.13,0.55,mat.gran,G);
+bx(2.75,XE,T0,T1,0.13,0.55,mat.gran,G);
+bx(2.30,2.75,T0,T1,0.13,0.16,mat.gran,G);
+bx(2.30,2.75,T0,T1,0.50,0.55,mat.gran,G);
+bx(0,XE,0.80,T0,0.60,0.63,mat.gran,G);
+bx(0,XE,0.90,1.07,0,0.02,mat.gran,G);
+bx(1.18,1.26,0.95,1.02,0.02,0.03,mat.white);
+const S=grp();
+bx(2.31,2.74,0.70,0.71,0.17,0.49,mat.inox,S);
+bx(2.31,2.32,0.70,0.87,0.17,0.49,mat.inox,S);bx(2.73,2.74,0.70,0.87,0.17,0.49,mat.inox,S);
+bx(2.31,2.74,0.70,0.87,0.17,0.18,mat.inox,S);bx(2.31,2.74,0.70,0.87,0.48,0.49,mat.inox,S);
+bx(2.515,2.535,0.90,1.18,0.06,0.08,mat.inoxD,S);bx(2.515,2.535,1.16,1.18,0.06,0.26,mat.inoxD,S);
+
+const CAB=grp();
+bx(0,XE,0,0.08,0.02,0.56,mat.conc,CAB);
+bx(0,0.02,0.08,0.87,0.02,0.58,M(0x222222,0.3,0.1),CAB);
+bx(0.06,0.09,0.08,0.575,0.02,0.58,mat.woodIn,CAB);
+bx(0.06,0.09,0.575,0.87,0.02,0.08,mat.woodIn,CAB);
+const notch=bx(0.06,0.09,0.58,0.87,0.08,0.58,mat.cut);
+bx(1.03,1.048,0.08,0.87,0.02,0.58,mat.woodIn,CAB);
+bx(1.27,1.288,0.08,0.87,0.02,0.58,mat.woodIn,CAB);
+bx(2.17,2.188,0.08,0.87,0.02,0.58,mat.woodIn,CAB);
+bx(0.12,0.47,0.08,0.38,0.16,0.50,M(0x3b3e42,0.6,0.4),CAB);
+bx(0.12,0.47,0.38,0.39,0.16,0.50,M(0x55595e,0.5,0.4),CAB);
+const doors=[];
+function door(x0,x1,hingeX,dir){const piv=new THREE.Group();piv.position.set(hingeX,0,0.585);scene.add(piv);
+  bx(x0-hingeX,x1-hingeX,0.10,0.785,-0.018,0,mat.wood,piv);
+  const hx=(dir<0?(x1-hingeX)-0.05:(x0-hingeX)+0.05);
+  bx(hx-0.006,hx+0.006,0.60,0.74,0,0.02,mat.inoxD,piv);
+  doors.push({piv,dir});}
+door(0.012,0.517,0.012,-1);
+door(0.523,1.028,1.028,1);
+door(1.052,1.265,1.052,-1);
+[[0.10,0.33],[0.335,0.56],[0.565,0.785]].forEach(([a,b])=>{bx(1.292,2.165,a,b,0.567,0.585,mat.wood);bx(1.62,1.84,b-0.05,b-0.038,0.585,0.6,mat.inoxD);});
+bx(2.192,2.68,0.10,0.785,0.567,0.585,mat.wood);bx(2.686,XE-0.01,0.10,0.785,0.567,0.585,mat.wood);
+
+const B=grp();
+const by0=0.635,by1=0.665;
+function Lx(x0,x1,z){bx(x0,x1,by0,by0+0.004,z-0.015,z+0.015,mat.galv,B);bx(x0,x1,by0,by1,z-0.002,z+0.002,mat.galv,B);}
+function Lz(z0,z1,x){bx(x-0.015,x+0.015,by0,by0+0.004,z0,z1,mat.galv,B);bx(x-0.002,x+0.002,by0,by1,z0,z1,mat.galv,B);}
+Lx(0.05,1.01,0.12);Lx(0.05,1.01,0.56);Lz(0.12,0.56,0.05);Lz(0.12,0.56,1.01);Lz(0.12,0.56,0.37);Lz(0.12,0.56,0.69);
+[[0.065,0.125],[0.995,0.125],[0.065,0.555],[0.995,0.555]].forEach(([x,z])=>{bx(x-0.015,x+0.015,0.08,by0,z-0.015,z+0.015,mat.galv,B);bx(x-0.03,x+0.03,0.08,0.086,z-0.03,z+0.03,mat.galv,B);});
+bx(0.06,1.00,0.59,0.594,0.13,0.55,mat.galv,B);
+bx(0.06,1.00,0.60,0.87,0.0,0.012,mat.manta,B);
+bx(0.06,1.00,0.665,0.668,0.13,0.55,mat.galv,B);
+bx(0.06,1.00,0.668,0.70,0.13,0.55,mat.manta,B);
+
+const C=grp();
+bx(0.06,1.00,0.70,0.71,0.13,0.55,mat.inox,C);
+bx(0.06,0.07,0.70,0.90,0.13,0.55,mat.inox,C);bx(0.99,1.00,0.70,0.90,0.13,0.55,mat.inox,C);
+bx(0.06,1.00,0.70,0.90,0.13,0.14,mat.inox,C);bx(0.06,1.00,0.70,0.90,0.54,0.55,mat.inox,C);
+for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x0=0.07+i*0.23,z0=0.14+j*0.1333;bx(x0+0.002,x0+0.228,0.71,0.735,z0+0.002,z0+0.131,(i+j)%2?mat.brick:mat.brick2,C);}
+for(let i=0;i<4;i++){const x0=0.07+i*0.23;bx(x0+0.002,x0+0.228,0.735,0.88,0.14,0.165,i%2?mat.brick:mat.brick2,C);bx(x0+0.002,x0+0.228,0.735,0.88,0.515,0.54,i%2?mat.brick2:mat.brick,C);}
+for(let j=0;j<3;j++){const z0=0.165+j*0.1167;bx(0.07,0.095,0.735,0.88,z0+0.002,z0+0.115,mat.brick2,C);bx(0.965,0.99,0.735,0.88,z0+0.002,z0+0.115,mat.brick,C);}
+function coals(x0,x1,n){const g=grp();for(let i=0;i<n;i++){const w=0.025+rnd()*0.025,h=0.018+rnd()*0.02,d=0.025+rnd()*0.03;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),rnd()<0.35?mat.ember:mat.coal);
+  m.position.set(x0+w/2+rnd()*(x1-x0-w),0.735+h/2+rnd()*0.03,0.17+d/2+rnd()*(0.34-d));m.rotation.set(rnd()*0.6,rnd()*3,rnd()*0.6);g.add(m);}return g;}
+const coalHalf=coals(0.10,0.52,80), coalFull=coals(0.10,0.96,160);
+const sep=grp();
+bx(0.525,0.529,0.735,0.84,0.17,0.51,mat.inoxD,sep);bx(0.50,0.555,0.735,0.739,0.18,0.21,mat.inoxD,sep);bx(0.50,0.555,0.735,0.739,0.47,0.50,mat.inoxD,sep);
+
+const F=grp();
+bx(0.035,1.025,0.90,0.95,0.56,0.58,mat.inox,F);bx(0.035,1.025,0.90,0.95,0.10,0.12,mat.inox,F);
+bx(0.035,0.055,0.90,0.95,0.12,0.56,mat.inox,F);bx(1.005,1.025,0.90,0.95,0.12,0.56,mat.inox,F);
+bx(0.055,1.005,0.928,0.932,0.12,0.135,mat.inoxD,F);bx(0.055,1.005,0.928,0.932,0.545,0.56,mat.inoxD,F);
+for(let x=0.10;x<0.99;x+=0.07){const h=new THREE.Mesh(new THREE.CylinderGeometry(0.007,0.007,0.004,14),mat.dark);h.rotation.x=Math.PI/2;h.position.set(x,0.925,0.5815);F.add(h);}
+
+const mods=[[0.08,0.378],[0.382,0.678],[0.682,0.98]];
+function frame(g,x0,x1){bx(x0,x0+0.006,0.93,0.95,0.14,0.54,mat.inox,g);bx(x1-0.006,x1,0.93,0.95,0.14,0.54,mat.inox,g);bx(x0,x1,0.93,0.95,0.14,0.146,mat.inox,g);bx(x0,x1,0.93,0.95,0.534,0.54,mat.inox,g);}
+function vGrate(x0,x1){const g=grp();frame(g,x0,x1);for(let x=x0+0.016;x<x1-0.01;x+=0.019){bx(x-0.005,x+0.005,0.938,0.95,0.146,0.515,mat.inox,g);bx(x-0.0015,x+0.0015,0.9495,0.9505,0.146,0.515,mat.inoxD,g);}
+  bx(x0+0.006,x1-0.006,0.926,0.936,0.515,0.534,mat.inoxD,g);return g;}
+function fineGrate(x0,x1){const g=grp();frame(g,x0,x1);for(let z=0.156;z<0.53;z+=0.012)bx(x0+0.006,x1-0.006,0.945,0.95,z-0.002,z+0.002,mat.inox,g);return g;}
+function chapa(x0,x1){const g=grp();bx(x0+0.003,x1-0.003,0.938,0.95,0.142,0.538,mat.steel,g);return g;}
+vGrate(...mods[0]);vGrate(...mods[1]);
+const m3chapa=chapa(...mods[2]), m3fine=fineGrate(...mods[2]);
+
+const WB=grp();
+bx(0.057,0.061,0.95,1.20,0.12,0.56,mat.inox,WB);bx(0.999,1.003,0.95,1.20,0.12,0.56,mat.inox,WB);
+const UP=grp();
+[0.068,0.992].forEach(x=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.25,10),mat.inox);p.position.set(x,1.075,0.135);UP.add(p);});
+const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.924,10),mat.inox);bar.rotation.z=Math.PI/2;bar.position.set(0.53,1.10,0.135);UP.add(bar);
+function half(x0,x1){bx(x0,x1,1.095,1.105,0.14,0.146,mat.inox,UP);bx(x0,x1,1.095,1.105,0.314,0.32,mat.inox,UP);bx(x0,x0+0.005,1.095,1.105,0.14,0.32,mat.inox,UP);bx(x1-0.005,x1,1.095,1.105,0.14,0.32,mat.inox,UP);
+  for(let x=x0+0.015;x<x1-0.008;x+=0.018)bx(x-0.0018,x+0.0018,1.10,1.104,0.146,0.314,mat.inox,UP);}
+half(0.08,0.525);half(0.535,0.98);
+
+const PL=grp();
+bx(0,1.20,1.07,1.85,0.0,0.008,mat.black,PL);
+[0.25,0.80].forEach(x=>{bx(x-0.008,x+0.008,1.52,1.535,0.008,0.03,mat.inoxD,PL);bx(x-0.008,x+0.008,1.535,1.55,0.022,0.03,mat.inoxD,PL);});
+
+const lid=new THREE.Group();scene.add(lid);
+bx(0.03,1.03,0,0.008,0,0.49,mat.inox,lid);
+bx(0.03,1.03,-0.025,0,0.482,0.49,mat.inox,lid);bx(0.03,1.03,-0.025,0,0,0.008,mat.inox,lid);
+bx(0.03,0.034,-0.025,0,0,0.49,mat.inox,lid);bx(1.026,1.03,-0.025,0,0,0.49,mat.inox,lid);
+[0.22,0.84].forEach(x=>bx(x-0.06,x+0.06,0.0075,0.0085,0.42,0.45,mat.dark,lid));
+const lidPose={closed:{p:[0,0.95,0.095],r:0},hung:{p:[0,1.03,0.04],r:-Math.PI/2}};
+
+const HD=grp();
+const hb=1.85,hs=2.15,ht=2.42,HW=1.20,HZ=0.75;
+bx(0,HW,hb,hs,HZ-0.005,HZ,mat.black,HD);
+bx(HW-0.005,HW,hb,hs,0.0,HZ,mat.black,HD);
+bx(HW-0.005,HW,hb-0.15,hb,0.0,0.375,mat.black,HD);
+bx(0,0.005,hb,hs,0.0,HZ,mat.black,HD);
+bx(0,HW,hb,hs,0.0,0.005,mat.black,HD);
+frustum([0,HW,0,HZ,hs],[0,0.655,0,0.45,ht],mat.black,HD);
+bx(0,0.655,ht,HC-0.10,0.0,0.005,mat.black,HD);bx(0,0.655,ht,HC-0.10,0.445,0.45,mat.black,HD);
+bx(0,0.005,ht,HC-0.10,0,0.45,mat.black,HD);bx(0.65,0.655,ht,HC-0.10,0,0.45,mat.black,HD);
+bx(0.12,0.53,ht+0.03,HC-0.14,0.45,0.454,M(0x34363a,0.5,0.4),HD);
+for(let x=0.05;x<HW-0.04;x+=0.045)bx(x,x+0.025,2.06,2.09,0.04,HZ-0.04,M(0x6f7478,0.5,0.5),HD);
+bx(0.355,0.555,HC-0.10,HC+0.04,0.20,0.40,M(0x3a3a3a,0.6,0.3),HD);
+
+const FOOD=grp();
+[[0.15,0.24],[0.25,0.40],[0.45,0.28],[0.58,0.43]].forEach(([x,z])=>{bx(x-0.045,x+0.045,0.95,0.972,z-0.075,z+0.075,mat.meat,FOOD);bx(x-0.045,x+0.045,0.95,0.973,z+0.06,z+0.075,mat.fat,FOOD);});
+const bread=grp();[0.75,0.82,0.89].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.026,0.16,16),mat.bread);c.rotation.x=Math.PI/2;c.position.set(x,0.976,0.33);bread.add(c);});
+const cheese=grp();[[0.75,0.25],[0.87,0.32],[0.78,0.43]].forEach(([x,z])=>bx(x-0.03,x+0.03,0.95,0.975,z-0.03,z+0.03,mat.cheese,cheese));
+const upFood=grp();[0.22,0.40].forEach(x=>bx(x-0.04,x+0.04,1.105,1.12,0.19,0.27,mat.meat,upFood));
+
+const P=grp();
+[-0.09,0.09].forEach(dx=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.055,0.86,16),mat.person);l.position.set(0.53+dx,0.43,1.0);P.add(l);});
+const t=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.15,0.62,20),mat.person);t.position.set(0.53,1.17,1.0);P.add(t);
+const hd=new THREE.Mesh(new THREE.SphereGeometry(0.105,20,16),mat.person);hd.position.set(0.53,1.665,0.99);P.add(hd);
+[-0.2,0.2].forEach(dx=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.035,0.6,12),mat.person);a.position.set(0.53+dx,1.20,0.82);a.rotation.x=0.9;P.add(a);});
+
+const labels=[];
+function label(txt,x,y,z,cond,warn){const c=document.createElement('canvas'),k=c.getContext('2d');const font='600 34px -apple-system,Segoe UI,Roboto,sans-serif';k.font=font;
+  const w=Math.ceil(k.measureText(txt).width)+28,h=54;c.width=w;c.height=h;k.font=font;
+  k.fillStyle=warn?'rgba(255,240,230,0.95)':'rgba(255,255,255,0.93)';k.strokeStyle='#c2541b';k.lineWidth=3;const r=14;k.beginPath();k.moveTo(r,2);k.arcTo(w-2,2,w-2,h-2,r);k.arcTo(w-2,h-2,2,h-2,r);k.arcTo(2,h-2,2,2,r);k.arcTo(2,2,w-2,2,r);k.fill();k.stroke();
+  k.fillStyle=warn?'#9a3a10':'#1d1d1b';k.textBaseline='middle';k.fillText(txt,14,h/2+1);
+  const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,sizeAttenuation:false}));
+  const sc=0.032;s.scale.set(w/h*sc,sc,1);s.position.set(x,y,z);s.renderOrder=999;scene.add(s);labels.push({s,cond:cond||(()=>true)});}
+function line(pts,cond){const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p)));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xc2541b,depthTest:false}));l.renderOrder=998;scene.add(l);labels.push({s:l,cond:cond||(()=>true)});}
+const open=()=>st.lid!=='closed', under=()=>st.cab!=='closed'||st.xray||st.view==='cut';
+line([[0.08,0.96,0.64],[0.98,0.96,0.64]],open);line([[0.08,0.95,0.63],[0.08,0.97,0.65]],open);line([[0.98,0.95,0.63],[0.98,0.97,0.65]],open);
+label('Grelha 0,90 × 0,40 (3 × 30 cm)',0.53,1.0,0.68,open);
+label('Grelha a 0,95 m',1.25,1.0,0.66);
+label('Bancada 0,90 m',1.75,0.93,0.70);
+label('Moldura a 3–4 cm da parede',0.02,1.28,0.66);
+label('Quebra-vento 25 cm (encaixe)',1.12,1.22,0.45,()=>st.wind&&open());
+label('Meias-grelhas 45 × 18 (15/22 cm)',0.53,1.16,0.26,()=>st.upper&&open());
+label('Tampa pendurada protege a chapa',0.53,1.58,0.06,()=>st.lid==='hung');
+label('Tampa fechada = bancada',0.53,1.03,0.40,()=>st.lid==='closed');
+label('Chapa preta: apoio da coifa + corta vento',1.40,1.45,0.02);
+label('Coifa 1,20 × 0,75 · borda a 1,85 m',1.10,1.92,0.80,()=>st.hood);
+label('Espaço p/ exaustor (opcional)',0.33,2.55,0.50,()=>st.hood);
+label('Duto 20×20 existente',0.45,2.78,0.35,()=>st.hood);
+label('Tomada (posição a confirmar)',1.30,1.10,0.06,null,true);
+label('Gavetões',1.72,0.45,0.66);
+label('Pia ~90 cm adiante',2.52,1.05,0.40);
+label('Cocho + tijolo refratário',0.53,0.78,0.70,under);
+label('Fundo duplo + manta + defletora',0.70,0.56,0.62,under);
+label('Berço sobre 4 pés',0.27,0.48,0.40,under);
+label('Filete: recortar só o topo',0.075,0.68,0.66,under);
+label('Portinha fica intacta',1.16,0.50,0.64,under);
+label('Caixa p/ carvão',0.30,0.42,0.45,under);
+
+const st={view:'persp',cab:'closed',lid:'hung',fire:'half',m3:'chapa',hood:true,wind:true,upper:true,food:true,xray:false,person:false,labels:true};
+const V=(p,t)=>[[-p[0],p[1],p[2]],[-t[0],t[1],t[2]]];
+const views={persp:V([3.0,2.1,3.6],[0.7,1.45,0.3]),front:V([0.75,1.45,4.4],[0.75,1.4,0.3]),top:V([0.55,1.95,1.3],[0.55,0.9,0.33]),under:V([1.0,0.38,2.0],[0.55,0.60,0.3]),cut:V([2.6,1.3,0.45],[0.45,1.15,0.30])};
+let camT=null;
+const clip=new THREE.Plane(new THREE.Vector3(1,0,0),0.60);
+let lidTarget=lidPose.hung;
+function apply(viewChanged){
+  document.querySelectorAll('.ctl button[data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',b.dataset.t?!!st[k]:st[k]===b.dataset.v);});
+  const lb=document.getElementById('lbBtn');lb.textContent=st.labels?'Esconder nomes':'Mostrar nomes';
+  const closed=st.lid==='closed';
+  mat.gran.transparent=st.xray;mat.gran.opacity=st.xray?0.18:1;mat.gran.depthWrite=!st.xray;mat.gran.needsUpdate=true;
+  doors.forEach(d=>{d.piv.visible=st.cab!=='none';d.target=st.cab==='open'?d.dir*-1.75:0;});
+  lid.visible=st.lid!=='off';if(st.lid!=='off')lidTarget=lidPose[st.lid];
+  WB.visible=st.wind&&!closed;UP.visible=st.upper&&!closed;HD.visible=st.hood;
+  FOOD.visible=st.food&&!closed;cheese.visible=st.food&&!closed&&st.m3==='chapa';bread.visible=st.food&&!closed&&st.m3==='fine';upFood.visible=st.food&&st.upper&&!closed;
+  coalHalf.visible=st.fire==='half'&&!closed;coalFull.visible=st.fire==='full'&&!closed;sep.visible=st.fire==='half';glow.visible=!closed;
+  glow.position.set(st.fire==='half'?0.31:0.53,0.82,0.34);glow.intensity=st.fire==='half'?0.8:1.1;
+  m3chapa.visible=st.m3==='chapa';m3fine.visible=st.m3==='fine';
+  P.visible=st.person;
+  renderer.clippingPlanes=st.view==='cut'?[clip]:[];
+  labels.forEach(l=>l.s.visible=st.labels&&l.cond());
+  notch.visible=under();
+  let m='';
+  if(closed)m='Tampa fechada: quebra-ventos e meias-grelhas ficam guardados no armário.';
+  else if(st.view==='cut')m='Corte no meio: tijolo, brasa, fundo duplo, berço e a coifa.';
+  msg.textContent=m;msg.style.display=m?'block':'none';
+  if(viewChanged){const v=views[st.view];camT={p:new THREE.Vector3(...v[0]),t:new THREE.Vector3(...v[1])};}
+}
+document.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;
+  if(b.dataset.t)st[k]=!st[k];else st[k]=b.dataset.v;
+  if(k==='view'&&st.view==='under'&&st.cab==='closed')st.cab='open';
+  if(k==='view'&&st.view==='cut'&&st.lid==='closed')st.lid='hung';
+  apply(k==='view');}));
+
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?50:38;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+camera.position.set(...views.persp[0]);controls.target.set(...views.persp[1]);
+apply(false);
+function setLid(k){const p=lidTarget.p;lid.position.set(lid.position.x+(p[0]-lid.position.x)*k,lid.position.y+(p[1]-lid.position.y)*k,lid.position.z+(p[2]-lid.position.z)*k);lid.rotation.x+=(lidTarget.r-lid.rotation.x)*k;}
+doors.forEach(d=>d.piv.rotation.y=d.target);setLid(1);
+window.__T={camera,controls,st,apply,doors,lid,lidPose,renderer,scene};
+window.__snap=()=>{doors.forEach(d=>d.piv.rotation.y=d.target);setLid(1);if(camT){camera.position.copy(camT.p);controls.target.copy(camT.t);camT=null;}controls.update();renderer.render(scene,camera);};
+function loop(){requestAnimationFrame(loop);
+  doors.forEach(d=>{d.piv.rotation.y+=(d.target-d.piv.rotation.y)*0.15;});
+  setLid(0.15);
+  if(camT){camera.position.lerp(camT.p,0.12);controls.target.lerp(camT.t,0.12);if(camera.position.distanceTo(camT.p)<0.005)camT=null;}
+  controls.update();renderer.render(scene,camera);}
+if(!window.__noloop)loop();
+})();
+</script>
+</body>
+</html>
