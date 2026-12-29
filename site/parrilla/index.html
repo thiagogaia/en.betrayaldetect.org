@@ -34,6 +34,12 @@ td:first-child{color:var(--mut);width:42%}
 ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
 .note{font-size:13px;color:var(--mut);line-height:1.45}
 .tbc{color:var(--acc);font-weight:600}
+.pcs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+@media(min-width:760px){.pcs{grid-template-columns:1fr 1fr}}
+.pc{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;align-items:flex-start}
+.pc img{width:150px;height:105px;object-fit:cover;border-radius:8px;background:#f4f2ee;flex:none}
+.pc h3{font-size:15px;margin:0 0 4px}.pc h3 span{color:var(--mut);font-weight:500;font-size:13px}
+.pc p{margin:3px 0;font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -108,7 +114,7 @@ ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
     <tr><td>Grelha superior</td><td>Uma grelha 0,92 × 0,18 m na parte de trás, apoiada por 2 pinos em cada ponta nos rasgos dos quebra-ventos · alturas de 15 ou 22 cm</td></tr>
     <tr><td>Tampa</td><td>Peça única 1,00 × 0,49 m, sem dobradiça · no uso fica pendurada em 2 ganchos na chapa preta</td></tr>
     <tr><td>Isolamento</td><td>Fundo e laterais duplos (manta cerâmica 25 mm entre chapas) · chapa defletora 4 cm abaixo do berço · nicho ventilado (entrada embaixo, saída em cima) · placa cimentícia na madeira a até ~15 cm</td></tr>
-    <tr><td>Dilatação e água</td><td>Cocho fixo num ponto e furos oblongos no resto · plaquetas assentadas a seco com juntas · dreno 3/4" com tampão no ponto mais baixo</td></tr>
+    <tr><td>Dilatação</td><td>Cocho fixo num ponto e furos oblongos no resto · plaquetas assentadas a seco com juntas</td></tr>
     <tr><td>Fixação</td><td>Berço galvanizado sobre 4 pés no fundo de alvenaria do armário (não carrega a mureta)</td></tr>
   </table>
 </section>
@@ -134,6 +140,12 @@ ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
     <li><b>Lateral da portinha:</b> não mexe. Depois dela, gavetões e a pia ~90 cm adiante.</li>
   </ul>
   <p class="note">Estudo visual. Medidas a confirmar no local com o serralheiro antes de cortar. Cores de portas e gavetões ilustrativas.</p>
+</section>
+
+<section id="lista">
+  <h2>Lista de peças</h2>
+  <p class="note">Cada peça do conjunto, com medidas e material. Medidas de projeto: conferir no local antes de cortar.</p>
+  <div class="pcs"><div class="pc"><img src="pecas/p01-berco.png" alt="1A · Berço com pés" loading="lazy"><div><h3>1A · Berço com pés <span>× 1 conjunto</span></h3><p><b>Medidas (mm):</b> Quadro 960 × 440 em cantoneira 30 × 30 × 3 com 2 travessas · 4 pés tubo 30 × 30 × 2, h ≈ 555, sapata 60 × 60 com nivelador · chapa defletora 940 × 420 a 40 mm abaixo</p><p><b>Material:</b> Aço galvanizado (defletora 0,9 mm)</p><p>Entra pela porta do armário; pés parafusados para montar lá dentro. Nivelar para a moldura ficar 50 mm acima da pedra.</p></div></div><div class="pc"><img src="pecas/p02-cocho.png" alt="1B · Cocho com moldura" loading="lazy"><div><h3>1B · Cocho com moldura <span>× 1</span></h3><p><b>Medidas (mm):</b> Cocho 940 × 420 × 200 · moldura 990 × 480, 50 acima da pedra, aba 25–30 · 2 cantoneiras L 20 × 20 × 3 (laranja) · furos Ø 14 a cada 70 na frente · 2 pares de rasgos 50 × 5</p><p><b>Material:</b> Inox 304: cocho 2 mm, moldura 1,5 mm · fundo duplo com manta 25 mm + chapa galvanizada</p><p>Desce por cima, pelo recorte do granito, e assenta no berço. As cantoneiras laranja são onde as grelhas apoiam.</p></div></div><div class="pc"><img src="pecas/p03-plaquetas.png" alt="Plaquetas refratárias" loading="lazy"><div><h3>Plaquetas refratárias <span>× ~22</span></h3><p><b>Medidas (mm):</b> 25 mm no fundo e nas 4 paredes; nas laterais, placa de silicato de cálcio 20–25 mm atrás</p><p><b>Material:</b> Tijolo refratário (compra à parte)</p><p>Colocadas por último, a seco, com juntas de 3 mm.</p></div></div><div class="pc"><img src="pecas/p04-grelhaV.png" alt="Grelha em V" loading="lazy"><div><h3>Grelha em V <span>× 2</span></h3><p><b>Medidas (mm):</b> 296 × 396, quadro de 20 de altura · barras em V a cada 19 mm · canaleta de gordura na frente</p><p><b>Material:</b> Inox 304: quadro em barra chata 20 × 4</p><p>Caimento de 3% para a frente. Apoia nas cantoneiras da moldura.</p></div></div><div class="pc"><img src="pecas/p05-chapa.png" alt="Chapa lisa" loading="lazy"><div><h3>Chapa lisa <span>× 1</span></h3><p><b>Medidas (mm):</b> 296 × 396 × 6, com 2 furos para gancho</p><p><b>Material:</b> Aço carbono 6 mm</p><p>Curar com óleo antes do primeiro uso e guardar seca.</p></div></div><div class="pc"><img src="pecas/p06-finas.png" alt="Grelha de barras finas" loading="lazy"><div><h3>Grelha de barras finas <span>× 1</span></h3><p><b>Medidas (mm):</b> 296 × 396 · vergalhão Ø 4 a cada 12 mm</p><p><b>Material:</b> Inox 304: quadro 20 × 4</p><p>Troca com a chapa no 3º lugar. Para pão, queijo, coração e legumes.</p></div></div><div class="pc"><img src="pecas/p07-calha.png" alt="Calha de gordura com copinho" loading="lazy"><div><h3>Calha de gordura com copinho <span>× 1</span></h3><p><b>Medidas (mm):</b> ~920 × 25 × 20, com caimento para um lado e copinho na ponta</p><p><b>Material:</b> Inox 304</p><p>Removível. Fica por dentro, na frente da moldura, embaixo das canaletas das grelhas em V.</p></div></div><div class="pc"><img src="pecas/p08-quebra.png" alt="Quebra-vento" loading="lazy"><div><h3>Quebra-vento <span>× 2</span></h3><p><b>Medidas (mm):</b> 440 × 250, borda de cima dobrada · 2 linguetas embaixo · rasgos em L a 150 e 220 mm</p><p><b>Material:</b> Inox 304, 1,5 mm</p><p>Encaixa nos rasgos da moldura, sem parafuso. Os rasgos em L seguram a grelha superior.</p></div></div><div class="pc"><img src="pecas/p09-superior.png" alt="Grelha superior" loading="lazy"><div><h3>Grelha superior <span>× 1</span></h3><p><b>Medidas (mm):</b> 920 × 180 · vergalhão Ø 4 a cada 18 mm · placa em cada ponta com 2 pinos</p><p><b>Material:</b> Inox 304: quadro 10 × 3</p><p>Os pinos entram nos rasgos em L dos quebra-ventos, a 15 ou 22 cm da grelha.</p></div></div><div class="pc"><img src="pecas/p10-separador.png" alt="Separador de brasa" loading="lazy"><div><h3>Separador de brasa <span>× 1</span></h3><p><b>Medidas (mm):</b> 340 × 100, com 2 pés 55 × 30</p><p><b>Material:</b> Inox 304, 2 mm</p><p>Solto. Divide o cocho para usar só metade da brasa.</p></div></div><div class="pc"><img src="pecas/p11-tampa.png" alt="Tampa" loading="lazy"><div><h3>Tampa <span>× 1</span></h3><p><b>Medidas (mm):</b> 1000 × 490, aba de 25 mm nas 4 bordas · 2 puxadores embutidos 120 × 30 · reforço dobrado embaixo</p><p><b>Material:</b> Inox 304 escovado, 1,2 mm</p><p>Sem dobradiça. Fechada (com tudo frio) vira bancada; no uso, fica pendurada nos ganchos da chapa do fundo.</p></div></div><div class="pc"><img src="pecas/p12-chapaFundo.png" alt="Chapa do fundo com ganchos" loading="lazy"><div><h3>Chapa do fundo com ganchos <span>× 1</span></h3><p><b>Medidas (mm):</b> 1200 × 780 (de 1,07 a 1,85 m do piso) · dobras de reforço · 2 ganchos para a tampa</p><p><b>Material:</b> Aço 2 mm galvanizado + pintura preta, ou inox</p><p>Cantoneira contínua + parabolts na parede do lavabo e 4 × M8 com graute na mureta. Sustenta a coifa.</p></div></div><div class="pc"><img src="pecas/p13-coifa.png" alt="Coifa" loading="lazy"><div><h3>Coifa <span>× 1</span></h3><p><b>Medidas (mm):</b> Caixa 1200 × 750 × 300 (borda a 1,85 m) + saia extra 375 × 150 do lado da pia · funil até 655 × 450 · coluna até o teto · gola 200 × 200 · tampa de inspeção 410 × 200</p><p><b>Material:</b> Aço 1,5 mm com pintura alta temperatura (laudo ≥ 400 °C) ou interior em inox 430</p><p>Presa na chapa do fundo e na parede do lavabo; no teto só trava. Encaixa no duto atual. LED IP65 embutido.</p></div></div><div class="pc"><img src="pecas/p14-filtro.png" alt="Filtro chicana" loading="lazy"><div><h3>Filtro chicana <span>× 2–3 módulos</span></h3><p><b>Medidas (mm):</b> Total ~1150 × 670, inclinado, com calha e copinho de gordura</p><p><b>Material:</b> Inox 304</p><p>Removível; lavar a cada 2–3 usos.</p></div></div></div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -242,18 +254,17 @@ function Lz(z0,z1,x){bx(x-0.015,x+0.015,by0,by0+0.004,z0,z1,mat.galv,B);bx(x-0.0
 Lx(0.05,1.01,0.12);Lx(0.05,1.01,0.56);Lz(0.12,0.56,0.05);Lz(0.12,0.56,1.01);Lz(0.12,0.56,0.37);Lz(0.12,0.56,0.69);
 [[0.065,0.125],[0.995,0.125],[0.065,0.555],[0.995,0.555]].forEach(([x,z])=>{bx(x-0.015,x+0.015,0.08,by0,z-0.015,z+0.015,mat.galv,B);bx(x-0.03,x+0.03,0.08,0.086,z-0.03,z+0.03,mat.galv,B);});
 bx(0.06,1.00,0.59,0.594,0.13,0.55,mat.galv,B);
-bx(0.06,1.00,0.60,0.87,0.0,0.012,mat.manta,B);
-bx(0.06,1.00,0.665,0.668,0.13,0.55,mat.galv,B);
-bx(0.06,1.00,0.668,0.70,0.13,0.55,mat.manta,B);
+const MB=grp();bx(0.06,1.00,0.60,0.87,0.0,0.012,mat.manta,MB);
 
 const C=grp();
-{const d=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.11,12),mat.inoxD);d.position.set(0.95,0.645,0.50);C.add(d);}
+bx(0.06,1.00,0.665,0.668,0.13,0.55,mat.galv,C);bx(0.06,1.00,0.668,0.70,0.13,0.55,mat.manta,C);
+const BR=grp();
 bx(0.06,1.00,0.70,0.71,0.13,0.55,mat.inox,C);
 bx(0.06,0.07,0.70,0.90,0.13,0.55,mat.inox,C);bx(0.99,1.00,0.70,0.90,0.13,0.55,mat.inox,C);
 bx(0.06,1.00,0.70,0.90,0.13,0.14,mat.inox,C);bx(0.06,1.00,0.70,0.90,0.54,0.55,mat.inox,C);
-for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x0=0.07+i*0.23,z0=0.14+j*0.1333;bx(x0+0.002,x0+0.228,0.71,0.735,z0+0.002,z0+0.131,(i+j)%2?mat.brick:mat.brick2,C);}
-for(let i=0;i<4;i++){const x0=0.07+i*0.23;bx(x0+0.002,x0+0.228,0.735,0.88,0.14,0.165,i%2?mat.brick:mat.brick2,C);bx(x0+0.002,x0+0.228,0.735,0.88,0.515,0.54,i%2?mat.brick2:mat.brick,C);}
-for(let j=0;j<3;j++){const z0=0.165+j*0.1167;bx(0.07,0.095,0.735,0.88,z0+0.002,z0+0.115,mat.brick2,C);bx(0.965,0.99,0.735,0.88,z0+0.002,z0+0.115,mat.brick,C);}
+for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x0=0.07+i*0.23,z0=0.14+j*0.1333;bx(x0+0.002,x0+0.228,0.71,0.735,z0+0.002,z0+0.131,(i+j)%2?mat.brick:mat.brick2,BR);}
+for(let i=0;i<4;i++){const x0=0.07+i*0.23;bx(x0+0.002,x0+0.228,0.735,0.88,0.14,0.165,i%2?mat.brick:mat.brick2,BR);bx(x0+0.002,x0+0.228,0.735,0.88,0.515,0.54,i%2?mat.brick2:mat.brick,BR);}
+for(let j=0;j<3;j++){const z0=0.165+j*0.1167;bx(0.07,0.095,0.735,0.88,z0+0.002,z0+0.115,mat.brick2,BR);bx(0.965,0.99,0.735,0.88,z0+0.002,z0+0.115,mat.brick,BR);}
 function coals(x0,x1,n){const g=grp();for(let i=0;i<n;i++){const w=0.025+rnd()*0.025,h=0.018+rnd()*0.02,d=0.025+rnd()*0.03;
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),rnd()<0.35?mat.ember:mat.coal);
   m.position.set(x0+w/2+rnd()*(x1-x0-w),0.735+h/2+rnd()*0.03,0.17+d/2+rnd()*(0.34-d));m.rotation.set(rnd()*0.6,rnd()*3,rnd()*0.6);g.add(m);}return g;}
@@ -264,7 +275,9 @@ bx(0.525,0.529,0.735,0.84,0.17,0.51,mat.inoxD,sep);bx(0.50,0.555,0.735,0.739,0.1
 const F=grp();
 bx(0.035,1.025,0.90,0.95,0.56,0.58,mat.inox,F);bx(0.035,1.025,0.90,0.95,0.10,0.12,mat.inox,F);
 bx(0.035,0.055,0.90,0.95,0.12,0.56,mat.inox,F);bx(1.005,1.025,0.90,0.95,0.12,0.56,mat.inox,F);
-bx(0.055,1.005,0.928,0.932,0.12,0.135,mat.inoxD,F);bx(0.055,1.005,0.928,0.932,0.545,0.56,mat.inoxD,F);
+const ledgeMat=M(0x9aa1a8,0.4,0.5);
+bx(0.055,1.005,0.927,0.930,0.12,0.14,ledgeMat,F);bx(0.055,1.005,0.907,0.930,0.12,0.123,ledgeMat,F);
+bx(0.055,1.005,0.927,0.930,0.54,0.56,ledgeMat,F);bx(0.055,1.005,0.907,0.930,0.557,0.56,ledgeMat,F);
 for(let x=0.10;x<0.99;x+=0.07){const h=new THREE.Mesh(new THREE.CylinderGeometry(0.007,0.007,0.004,14),mat.dark);h.rotation.x=Math.PI/2;h.position.set(x,0.925,0.5815);F.add(h);}
 
 const mods=[[0.08,0.378],[0.382,0.678],[0.682,0.98]];
@@ -310,8 +323,8 @@ frustum([0,HW,0,HZ,hs],[0,0.655,0,0.45,ht],mat.black,HD);
 bx(0,0.655,ht,HC-0.10,0.0,0.005,mat.black,HD);bx(0,0.655,ht,HC-0.10,0.445,0.45,mat.black,HD);
 bx(0,0.005,ht,HC-0.10,0,0.45,mat.black,HD);bx(0.65,0.655,ht,HC-0.10,0,0.45,mat.black,HD);
 bx(0.12,0.53,ht+0.03,HC-0.14,0.45,0.454,M(0x34363a,0.5,0.4),HD);
-for(let x=0.05;x<HW-0.04;x+=0.045)bx(x,x+0.025,2.06,2.09,0.04,HZ-0.04,M(0x6f7478,0.5,0.5),HD);
-bx(0.355,0.555,HC-0.10,HC+0.04,0.20,0.40,M(0x3a3a3a,0.6,0.3),HD);
+const FIL=grp();for(let x=0.05;x<HW-0.04;x+=0.045)bx(x,x+0.025,2.06,2.09,0.04,HZ-0.04,M(0x6f7478,0.5,0.5),FIL);
+const DUCT=grp();bx(0.355,0.555,HC-0.10,HC+0.04,0.20,0.40,M(0x3a3a3a,0.6,0.3),DUCT);
 
 const FOOD=grp();
 [[0.15,0.24],[0.25,0.40],[0.45,0.28],[0.58,0.43]].forEach(([x,z])=>{bx(x-0.045,x+0.045,0.95,0.972,z-0.075,z+0.075,mat.meat,FOOD);bx(x-0.045,x+0.045,0.95,0.973,z+0.06,z+0.075,mat.fat,FOOD);});
@@ -360,14 +373,14 @@ label('Caixa p/ carvão',0.30,0.42,0.45,under);
 
 labels.forEach(l=>{const c=l.cond;l.cond=()=>st.mode==='geral'&&c();});
 const M_=k=>()=>st.mode===k;
-label('Cocho 940 × 420 × 200 · inox 304 2 mm',0.53,0.80,0.66,M_('cocho'));
-label('Moldura 990 × 480 · 50 mm acima da pedra',0.53,1.01,0.66,M_('cocho'));
-label('Apoio das grelhas: cantoneira 20×20 frente e trás',0.53,1.03,0.08,M_('cocho'));
-label('Fundo duplo + manta 25 mm',0.30,0.66,0.66,M_('cocho'));
-label('Defletora 40 mm abaixo',0.30,0.57,0.66,M_('cocho'));
-label('Berço cantoneira 30×30',1.12,0.67,0.30,M_('cocho'));
+label('Cocho + moldura: desce por cima, pelo recorte',0.53,1.45,0.34,M_('cocho'));
+label('Cocho 940 × 420 × 200 · inox 304 2 mm',0.53,1.04,0.72,M_('cocho'));
+label('Moldura 990 × 480 · 50 mm acima da pedra',1.05,1.24,0.66,M_('cocho'));
+label('Cantoneiras de apoio das grelhas (laranja)',0.0,1.33,0.10,M_('cocho'));
+label('Fundo duplo + manta 25 mm',1.05,0.93,0.66,M_('cocho'));
+label('Defletora 40 mm abaixo',0.0,0.55,0.66,M_('cocho'));
+label('Berço + pés: entra pela porta do armário',1.12,0.67,0.30,M_('cocho'));
 label('4 pés tubo 30×30 · h ≈ 555 + sapata',1.12,0.35,0.56,M_('cocho'));
-label('Dreno 3/4" com tampão',0.95,0.55,0.62,M_('cocho'));
 label('Tampa 1000 × 490 · inox 1,2 mm · aba 25',0.53,1.42,0.34,M_('tampa'));
 label('2 puxadores embutidos',0.53,1.36,0.64,M_('tampa'));
 label('Quebra-vento 440 × 250 · inox 1,5 mm',1.13,1.30,0.40,M_('tampa'));
@@ -376,6 +389,7 @@ label('Rasgos em L p/ grelha superior',1.13,1.22,0.16,M_('tampa'));
 label('Separador de brasa 340 × 100',0.53,0.98,0.22,M_('tampa'));
 label('Grelha em V 296 × 396',0.23,1.00,0.64,M_('grelhas'));
 label('Chapa aço carbono 6 mm (levantada)',0.83,1.10,0.64,M_('grelhas'));
+label('Grelha de barras finas (troca com a chapa)',0.83,1.02,1.15,M_('grelhas'));
 label('Apoio: cantoneira na frente e atrás',0.83,0.96,0.68,M_('grelhas'));
 label('Calha de gordura + copinho',0.53,0.89,0.72,M_('grelhas'));
 label('Grelha superior 920 × 180',0.53,1.17,0.22,M_('grelhas'));
@@ -388,21 +402,20 @@ label('Gola 200 × 200 no duto atual',0.45,2.74,0.30,M_('coifa'));
 label('Filtro chicana inox + calha',0.60,2.03,0.42,M_('coifa'));
 label('Chapa do fundo 1200 × 780',1.27,1.45,0.02,M_('coifa'));
 label('Ganchos da tampa',0.25,1.60,0.05,M_('coifa'));
-const PARTS={cocho:[C,F,B],tampa:[lid,WB,sep,F],grelhas:[F,gV1,gV2,m3chapa,m3fine,UP,WB,CAL],coifa:[HD,PL,F,gV1,gV2,m3chapa]};
+const PARTS={cocho:[C,F,B,BR],tampa:[lid,WB,sep,F],grelhas:[F,gV1,gV2,m3chapa,m3fine,UP,WB,CAL],coifa:[HD,FIL,DUCT,PL,F,gV1,gV2,m3chapa]};
 const labelSet=new Set(labels.map(l=>l.s));
 const SPEC={
-cocho:{t:'1 · Cocho, moldura, berço e pés (uma peça soldada)',rows:[
-['Cocho','940 × 420 × 200 (externo)','Inox 304, chapa 2 mm','Cantos soldados; fixo no berço num ponto (lado da parede), furos oblongos no resto para dilatar'],
-['Fundo duplo','940 × 420','Manta cerâmica 25 mm + chapa galvanizada 0,9 mm por baixo','Todo soldado e vedado; fundo com 1% de caimento para o dreno'],
-['Laterais (por dentro)','Plaquetas 25 mm + placa de silicato de cálcio 20–25 mm','Refratário (não é serralheria)','Isola sem aumentar a medida externa'],
-['Moldura','990 × 480, 50 de altura acima da pedra','Inox 304, 1,5 mm','Aba de 25–30 mm sobre o granito, apoiada em papel cerâmico 3 mm; furos Ø 14 a cada 70 mm na frente'],
-['Apoio das grelhas','2 cantoneiras 20 × 20 × 3, ~950 de comprimento','Inox 304','Soldadas por dentro, na frente e atrás; topo a 20 mm abaixo da borda (grelha fica rente)'],
-['Rasgos dos quebra-ventos','2 pares de rasgos 50 × 5 nas laterais do topo','—','Recebem as linguetas dos quebra-ventos'],
-['Dreno','Luva 3/4" no canto mais baixo','Inox, tampão de rosca','Despeja fora do armário'],
-['Berço','Quadro de cantoneira 30 × 30 × 3, 960 × 440, com 2 travessas','Aço galvanizado ou pintura alta temperatura','Recebe o cocho'],
-['Pés (4)','Tubo 30 × 30 × 2, h ≈ 555 + sapata 60 × 60','Aço galvanizado','Parafuso nivelador; ajustar no local para a moldura ficar 50 mm acima da pedra'],
-['Chapa defletora','940 × 420, 40 mm abaixo do berço','Chapa galvanizada 0,9 mm','Barra o calor para o armário']],
-how:'É a peça principal: o cocho fica apoiado no berço, que fica sobre os 4 pés no fundo do armário. A moldura só encosta na pedra, sem carregar peso.'},
+cocho:{t:'1 · Berço com pés (entra pela porta) + cocho com moldura (desce por cima)',rows:[
+['1A · Berço','Quadro 960 × 440 em cantoneira 30 × 30 × 3, com 2 travessas','Aço galvanizado ou pintura alta temperatura','Pés parafusados no quadro, para montar dentro do armário se não passar inteiro pela porta'],
+['1A · Pés (4)','Tubo 30 × 30 × 2, h ≈ 555 + sapata 60 × 60','Aço galvanizado','Parafuso nivelador: ajustar no local para a moldura ficar 50 mm acima da pedra'],
+['1A · Chapa defletora','940 × 420, presa 40 mm abaixo do berço','Chapa galvanizada 0,9 mm','Barra o calor para o armário'],
+['1B · Cocho','940 × 420 × 200 (externo)','Inox 304, chapa 2 mm','Soldado à moldura; apoia no berço; fixo num ponto (lado da parede), furos oblongos no resto'],
+['1B · Fundo duplo','940 × 420','Manta cerâmica 25 mm + chapa galvanizada 0,9 mm por baixo','Todo soldado e vedado'],
+['1B · Moldura','990 × 480, 50 de altura acima da pedra','Inox 304, 1,5 mm','Soldada no topo do cocho; aba de 25–30 mm sobre o granito, em papel cerâmico 3 mm (só vedação: o peso fica no berço); furos Ø 14 a cada 70 mm na frente'],
+['1B · Cantoneiras de apoio','2 × L 20 × 20 × 3, ~950 de comprimento','Inox 304','Soldadas por dentro da moldura, frente e trás, com o topo 20 mm abaixo da borda: é onde as grelhas apoiam'],
+['1B · Rasgos','2 pares de rasgos 50 × 5 nas laterais da moldura','—','Recebem as linguetas dos quebra-ventos'],
+['Plaquetas refratárias','25 mm no fundo e nas paredes; laterais com placa de silicato de cálcio 20–25 mm atrás','Refratário (compra à parte)','Colocadas por último, a seco, com juntas de 3 mm']],
+how:'São duas partes. Primeiro o berço com os pés entra pela porta do armário e é nivelado. Depois o cocho, já soldado à moldura, desce por cima pelo recorte do granito e assenta no berço. Por último entram as plaquetas. Sem dreno: a tampa fica fechada fora de uso e a limpeza é a seco, com pá.'},
 tampa:{t:'2 · Tampa, quebra-ventos e separador',rows:[
 ['Tampa','1000 × 490 (externo), aba de 25 mm nas 4 bordas','Inox 304 escovado 1,2 mm','Reforço dobrado embaixo para não empenar; 2 puxadores embutidos 120 × 30; ~6 kg; fecha só com tudo frio'],
 ['Quebra-vento (2)','440 × 250','Inox 304 1,5 mm, borda de cima dobrada','2 linguetas embaixo encaixam nos rasgos da moldura (sem parafuso); 2 rasgos em L a 150 e 220 mm para a grelha superior'],
@@ -431,7 +444,7 @@ function renderSpec(){const el=document.getElementById('spec');const g=st.mode==
   const d=SPEC[st.mode];el.innerHTML='<h2>'+d.t+'</h2><table><tr><th>Peça</th><th>Medidas (mm)</th><th>Material</th><th>Observação</th></tr>'+d.rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><p class="how">'+d.how+'</p><p class="note">Medidas de projeto: conferir no local antes de cortar.</p>';}
 const st={mode:'geral',view:'persp',cab:'closed',lid:'hung',fire:'half',m3:'chapa',hood:true,wind:true,upper:true,food:true,xray:false,person:false,labels:true};
 const V=(p,t)=>[[-p[0],p[1],p[2]],[-t[0],t[1],t[2]]];
-const views={cocho:V([2.0,1.45,2.1],[0.53,0.72,0.34]),tampa:V([1.45,1.65,1.7],[0.53,1.10,0.34]),grelhas:V([1.45,1.7,1.7],[0.53,1.0,0.34]),coifa:V([2.5,1.35,2.7],[0.6,2.0,0.35]),persp:V([3.0,2.1,3.6],[0.7,1.45,0.3]),front:V([0.75,1.45,4.4],[0.75,1.4,0.3]),top:V([0.55,1.95,1.3],[0.55,0.9,0.33]),under:V([1.0,0.38,2.0],[0.55,0.60,0.3]),cut:V([2.6,1.3,0.45],[0.45,1.15,0.30])};
+const views={cocho:V([2.7,2.0,3.0],[0.53,0.85,0.34]),tampa:V([1.45,1.65,1.7],[0.53,1.10,0.34]),grelhas:V([1.6,1.8,2.2],[0.53,1.0,0.55]),coifa:V([2.5,1.35,2.7],[0.6,2.0,0.35]),persp:V([3.0,2.1,3.6],[0.7,1.45,0.3]),front:V([0.75,1.45,4.4],[0.75,1.4,0.3]),top:V([0.55,1.95,1.3],[0.55,0.9,0.33]),under:V([1.0,0.38,2.0],[0.55,0.60,0.3]),cut:V([2.6,1.3,0.45],[0.45,1.15,0.30])};
 let camT=null;
 const clip=new THREE.Plane(new THREE.Vector3(1,0,0),0.60);
 let lidTarget=lidPose.hung;
@@ -443,7 +456,7 @@ function apply(viewChanged){
   mat.gran.transparent=st.xray;mat.gran.opacity=st.xray?0.18:1;mat.gran.depthWrite=!st.xray;mat.gran.needsUpdate=true;
   doors.forEach(d=>{d.piv.visible=st.cab!=='none';d.target=st.cab==='open'?d.dir*-1.75:0;});
   lid.visible=st.lid!=='off';if(st.lid!=='off')lidTarget=lidPose[st.lid];
-  WB.visible=st.wind&&!closed;UP.visible=st.upper&&!closed;HD.visible=st.hood;
+  WB.visible=st.wind&&!closed;UP.visible=st.upper&&!closed;HD.visible=FIL.visible=DUCT.visible=st.hood;
   FOOD.visible=st.food&&!closed;cheese.visible=st.food&&!closed&&st.m3==='chapa';bread.visible=st.food&&!closed&&st.m3==='fine';upFood.visible=st.food&&st.upper&&!closed;
   coalHalf.visible=st.fire==='half'&&!closed;coalFull.visible=st.fire==='full'&&!closed;sep.visible=st.fire==='half';glow.visible=!closed;
   glow.position.set(st.fire==='half'?0.31:0.53,0.82,0.34);glow.intensity=st.fire==='half'?0.8:1.1;
@@ -459,11 +472,14 @@ function apply(viewChanged){
   const part=st.mode!=='geral';
   m3chapa.position.y=m3fine.position.y=(st.mode==='grelhas')?0.10:0;
   WB.position.y=(st.mode==='tampa')?0.07:0;
+  const up=(st.mode==='cocho')?0.25:0;C.position.y=F.position.y=BR.position.y=up;
+  m3fine.position.z=(st.mode==='grelhas')?0.60:0;
+  ledgeMat.color.setHex((st.mode==='cocho'||st.mode==='grelhas')?0xe2762a:0x9aa1a8);
   if(part){renderer.clippingPlanes=[];glow.visible=false;
     const allow=new Set(PARTS[st.mode]);
     scene.children.forEach(o=>{if(o.isLight||labelSet.has(o))return;if(!allow.has(o)){o.visible=false;o.userData.mh=true;}});
     allow.forEach(o=>o.visible=true);
-    if(allow.has(m3chapa)){m3chapa.visible=st.m3==='chapa'||st.mode==='coifa';m3fine.visible=st.m3==='fine'&&st.mode!=='coifa';}
+    if(allow.has(m3chapa)){m3chapa.visible=true;m3fine.visible=st.mode==='grelhas';}
     if(st.mode==='tampa'){lidTarget=lidPose.explode;}
     msg.style.display='none';}
   mat.black.color.setHex(st.mode==='coifa'?0x4a4d52:0x232425);
@@ -482,6 +498,11 @@ camera.position.set(...views.persp[0]);controls.target.set(...views.persp[1]);
 apply(false);
 function setLid(k){const p=lidTarget.p;lid.position.set(lid.position.x+(p[0]-lid.position.x)*k,lid.position.y+(p[1]-lid.position.y)*k,lid.position.z+(p[2]-lid.position.z)*k);lid.rotation.x+=(lidTarget.r-lid.rotation.x)*k;}
 doors.forEach(d=>d.piv.rotation.y=d.target);setLid(1);
+window.__iso=(keys)=>{const map={berco:[B],cocho:[C,F],plaquetas:[BR],grelhaV:[gV1],chapa:[m3chapa],finas:[m3fine],calha:[CAL],quebra:[WB],superior:[UP],separador:[sep],tampa:[lid],chapaFundo:[PL],coifa:[HD],filtro:[FIL]};
+  const objs=map[keys];C.position.y=F.position.y=BR.position.y=0;m3fine.position.set(0,0,0);m3chapa.position.set(0,0,0);WB.position.y=0;lid.position.set(...lidPose.closed.p);lid.rotation.x=0;ledgeMat.color.setHex(0xe2762a);mat.black.color.setHex(0x4a4d52);
+  renderer.clippingPlanes=[];glow.visible=false;scene.children.forEach(o=>{if(o.isLight)return;o.visible=objs.includes(o);});objs.forEach(o=>o.traverse(c=>c.visible=true));
+  const box=new THREE.Box3();objs.forEach(o=>box.expandByObject(o));const c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3()).length();
+  const dir=new THREE.Vector3(-0.75,0.7,1).normalize();camera.fov=30;camera.updateProjectionMatrix();camera.position.copy(c).addScaledVector(dir,sz*1.9);controls.target.copy(c);camera.lookAt(c);controls.update();scene.background=new THREE.Color(0xf4f2ee);renderer.render(scene,camera);};
 window.__T={camera,controls,st,apply,doors,lid,lidPose,renderer,scene};
 window.__snap=()=>{doors.forEach(d=>d.piv.rotation.y=d.target);setLid(1);if(camT){camera.position.copy(camT.p);controls.target.copy(camT.t);camT=null;}controls.update();renderer.render(scene,camera);};
 function loop(){requestAnimationFrame(loop);
